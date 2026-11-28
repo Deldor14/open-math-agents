@@ -69,10 +69,10 @@ private def poly (v : Fin 8 → ℝ) (x y z : ℝ) : ℝ :=
 
 private def basis (j : Fin 8) (w : ℝ) (i : Fin 8) : ℝ := if i=j then w else 0
 
-private def update3 (a b c : α) (w : α → ℝ) (x y z : ℝ) :=
+def update3 (a b c : α) (w : α → ℝ) (x y z : ℝ) :=
   Function.update (Function.update (Function.update w c z) b y) a x
 
-private theorem prod_update (S : Finset α) (v : α → ℝ) (a : α) (r : ℝ) :
+theorem prod_update (S : Finset α) (v : α → ℝ) (a : α) (r : ℝ) :
     (∏ i ∈ S, Function.update v a r i) =
       (if a ∈ S then r else 1) * ∏ i ∈ S.erase a, v i := by
   have same : (∏ i ∈ S.erase a, Function.update v a r i) = ∏ i ∈ S.erase a, v i :=
@@ -121,7 +121,7 @@ private theorem edges_poly (E : Finset (Finset α)) (a b c : α) (w : α → ℝ
 noncomputable def cost (V : Finset α) (E : Finset (Finset α)) (w : α → ℝ) : ℝ :=
   (∑ i ∈ V, w i ^ 3) + 15/4 * ∑ e ∈ E, ∏ i ∈ e, w i
 
-private theorem sum_update (S : Finset α) (v : α → ℝ) (a : α) (r : ℝ)
+theorem sum_update (S : Finset α) (v : α → ℝ) (a : α) (r : ℝ)
     (g : ℝ → ℝ) (ha : a ∈ S) :
     (∑ i ∈ S, g (Function.update v a r i)) = g r + ∑ i ∈ S.erase a, g (v i) := by
   rw [← add_sum_erase S _ ha, Function.update_self]
@@ -130,7 +130,7 @@ private theorem sum_update (S : Finset α) (v : α → ℝ) (a : α) (r : ℝ)
   intro i hi
   rw [Function.update_of_ne (mem_erase.mp hi).1]
 
-private theorem sum_three (V : Finset α) (a b c : α) (ha : a ∈ V) (hb : b ∈ V)
+theorem sum_three (V : Finset α) (a b c : α) (ha : a ∈ V) (hb : b ∈ V)
     (hc : c ∈ V) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
     (w : α → ℝ) (g : ℝ → ℝ) (x y z : ℝ) :
     (∑ i ∈ V, g (update3 a b c w x y z i)) =
@@ -139,6 +139,24 @@ private theorem sum_three (V : Finset α) (a b c : α) (ha : a ∈ V) (hb : b �
   rw [sum_update _ _ _ _ _ ha, sum_update _ _ _ _ _ (mem_erase.mpr ⟨ab.symm,hb⟩),
     sum_update _ _ _ _ _ (mem_erase.mpr ⟨bc.symm,mem_erase.mpr ⟨ac.symm,hc⟩⟩)]
 
+/-- Coefficients of the actual global polynomial when three sites on an edge vary. -/
+theorem triple_representation (V : Finset α) (E : Finset (Finset α)) (w : α → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (a b c : α) (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+    (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (edge : {a,b,c} ∈ E) :
+    ∃ D A B C AB AC BC H : ℝ, 0 ≤ AB ∧ 0 ≤ AC ∧ 0 ≤ BC ∧ 15/4 ≤ H ∧
+      ∀ x y z, cost V E (update3 a b c w x y z) = localCost D A B C AB AC BC H x y z := by
+  let T : Finset α := {a,b,c}
+  obtain ⟨v,hv,eqv⟩ := edges_poly (E.erase T) a b c w hw
+  refine ⟨(∑ i ∈ ((V.erase a).erase b).erase c, w i^3) + 15/4*v 0,
+    15/4*v 1, 15/4*v 2, 15/4*v 3, 15/4*v 4, 15/4*v 5, 15/4*v 6, 15/4*(v 7+1),
+    by linarith [hv 4], by linarith [hv 5], by linarith [hv 6], by linarith [hv 7], ?_⟩
+  intro x y z
+  unfold cost
+  rw [sum_three V a b c ha hb hc ab ac bc w (fun t => t^3),
+    ← add_sum_erase E (fun e => ∏ i ∈ e, update3 a b c w x y z i) (show T ∈ E from edge), eqv]
+  simp [T,update3,ab,ac,bc,ab.symm,ac.symm,bc.symm,poly,localCost]
+  ring
+
 private theorem three_step (V : Finset α) (E : Finset (Finset α)) (w : α → ℝ)
     (hw : ∀ i, 0 ≤ w i) (a b c : α) (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (edge : {a,b,c} ∈ E)
@@ -146,26 +164,14 @@ private theorem three_step (V : Finset α) (E : Finset (Finset α)) (w : α → 
     ∃ u : α → ℝ, (∀ i, 0 ≤ u i) ∧ (∑ i ∈ V, u i) = (∑ i ∈ V, w i) ∧
       cost V E u ≤ cost V E w ∧ (V.filter (fun i => 0 < u i)).card <
         (V.filter (fun i => 0 < w i)).card := by
-  let T : Finset α := {a,b,c}
-  obtain ⟨v,hv,eqv⟩ := edges_poly (E.erase T) a b c w hw
-  let F := localCost ((∑ i ∈ ((V.erase a).erase b).erase c, w i^3) + 15/4*v 0)
-    (15/4*v 1) (15/4*v 2) (15/4*v 3) (15/4*v 4) (15/4*v 5) (15/4*v 6) (15/4*(v 7+1))
-  have formula (x y z : ℝ) : cost V E (update3 a b c w x y z) = F x y z := by
-    unfold cost
-    rw [sum_three V a b c ha hb hc ab ac bc w (fun t => t^3),
-      ← add_sum_erase E (fun e => ∏ i ∈ e, update3 a b c w x y z i) (show T ∈ E from edge), eqv]
-    simp [T,update3,ab,ac,bc,ab.symm,ac.symm,bc.symm,F,poly,localCost]
-    ring
+  obtain ⟨D,A,B,C,AB,AC,BC,H,hab,hac,hbc,hH,formula⟩ :=
+    triple_representation V E w hw a b c ha hb hc ab ac bc edge
   have original : update3 a b c w (w a) (w b) (w c) = w := by
     ext i
     by_cases h : i=a <;> by_cases k : i=b <;> by_cases m : i=c <;>
-      simp_all [update3,Function.update_apply]
+      simp_all [update3]
   obtain ⟨x,y,z,hx',hy',hz',mass,kill,hcost⟩ := compress
-    ((∑ i ∈ ((V.erase a).erase b).erase c, w i^3) + 15/4*v 0)
-    (15/4*v 1) (15/4*v 2) (15/4*v 3) hx xy yz
-    (show 15/4 ≤ 15/4*(v 7+1) by linarith [hv 7])
-    (show 0 ≤ 15/4*v 4 by linarith [hv 4]) (show 0 ≤ 15/4*v 5 by linarith [hv 5])
-    (show 0 ≤ 15/4*v 6 by linarith [hv 6])
+    D A B C hx xy yz hH hab hac hbc
   let u := update3 a b c w x y z
   have unchanged (i : α) (h : i≠a) (k : i≠b) (m : i≠c) : u i=w i := by
     simp [u,update3,h,k,m]
@@ -206,7 +212,7 @@ private theorem three_step (V : Finset α) (E : Finset (Finset α)) (w : α → 
       · linarith [pos b hb (hx.trans_le xy)]
       · linarith [pos c hc ((hx.trans_le xy).trans_le yz)]
 
-private theorem sort_three (e : Finset α) (w : α → ℝ) (size : e.card=3) :
+theorem sort_three (e : Finset α) (w : α → ℝ) (size : e.card=3) :
     ∃ a b c, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ w a ≤ w b ∧ w b ≤ w c ∧ e={a,b,c} := by
   obtain ⟨x,y,z,xy,xz,yz,rfl⟩ := card_eq_three.mp size
   by_cases h : w x ≤ w y
@@ -289,7 +295,7 @@ noncomputable def intervalEdges (n : ℕ) : Finset (Finset ℕ) := by
   classical
   exact ((range n).powersetCard 3).filter (fun e => ¬ThreeAPFree (e : Set ℕ))
 
-private theorem interval_free (n : ℕ) (S : Finset ℕ) (sub : S ⊆ range n) :
+theorem interval_free (n : ℕ) (S : Finset ℕ) (sub : S ⊆ range n) :
     (∀ e ∈ intervalEdges n, ¬e ⊆ S) ↔ ThreeAPFree (S : Set ℕ) := by
   classical
   constructor
