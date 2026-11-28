@@ -57,3 +57,21 @@ The positive main-tag product with G stays free by the guard. In the negative ho
 If copies of finitely many specified **nonprimitive** integer patterns must have integer step in their original coordinates, build the hosts inside [0,⌊n/b₀⌋) and multiply them by b₀, the least common multiple of the coordinate gcds. Every step of a primitive embedding is now divisible by the corresponding gcd. Use the local test radius ⌈L/b₀⌉ before dilation, with a fixed multiplicative enlargement if the coefficient lists require it. The n and q comparisons change by fixed factors by tiling, and patterns not supported on a single residue modulo b₀ occur zero times on both sides.
 
 The [exact verifier](verify_pattern_quadrics.py) compares the ordered homothetic counts of six patterns on both surfaces with the ruling formula (156 independent enumerations), checks the full vector difference histograms and balances the six tests at side lengths 12, 24, 48 and 96 using rational arithmetic. The triangular argument and the uniform asymptotic estimates are written proofs.
+
+## An explicit pair at the classical Behrend density
+
+If no additional affine-copy tests are imposed, the pair with identical differences and very different ranks can be made explicit without computing an extremal set. For all sufficiently large N there are A,B⊂[0,N) of the same size with the same full difference histogram such that A is 3-free,
+
+    |A| ≥ c N (log N)^(−1/4) exp(−2√(2 log 2 · log N)),
+    α_k(B)/|B| ≤ C R_k(m)/m,       log m ≍ √log N .
+
+This attains the exponent and polynomial factor of the classical sphere argument while imposing homometry and the rank separation. Improvements for the unrestricted lower bound are known. [Behrend](https://doi.org/10.1073/pnas.32.12.331) · [Elkin](https://arxiv.org/abs/0801.4310)
+
+For positive integers d,m put G⊂[0,m)^d equal to the vectors whose sum of squared coordinates is within 2m²√d of its uniform mean. Independence and variance ≤dm⁴ give |G|≥3m^d/4 by Chebyshev. Use the two summands (x,0,‖x‖²) and (0,y,‖y‖²) for x,y∈G. Encode their 2d parameter coordinates as the low places in radix 2m, and put the common height coordinate above those places. Each product has |G|² different sites. The positive and negative products have equal difference histograms; translate them separately to start at zero. For either product the height span is ≤8m²√d and the lower-coordinate span is <(2m)^(2d). Thus the required interval length is at most C₁(2m)^(2d)m²√d for an absolute constant. In a midpoint equation every low column has defect of magnitude <2m and must vanish successively. The positive height now forces equality by strict convexity. On the negative surface fix x_i,y_i for i≥2 and x₁−y₁. All allowed sites are on one integer line, with x₁ in an interval of length ≤m and with nonzero encoded step whenever at least two sites occur. Hence at most R_k(m) can be retained in each of at most 2m^(2d−1) fibers. Restricting to G can only decrease the upper count, while |G|²≥9m^(2d)/16. This proves the rank estimate.
+
+For the size bound put T=log N, let d+1 be the nearest integer to √(T/(2 log 2)), and take m=⌊(N/(C₁ 4^d √d))^(1/(2d+2))⌋. This m has log m asymptotic to √(T log 2/2), so integer rounding costs O(d/m)=o(1) in the log size. Substitution gives
+
+    log(N/|A|) ≤ T/(d+1) + 2(d+1)log 2 + (1/2)log(d+1)+O(1)
+                ≤ 2√(2 log 2 · T)+(1/4)log T+O(1).
+
+The extra price for also matching a growing number of site moments is quantified in [HomometricMoments.md](HomometricMoments.md).
