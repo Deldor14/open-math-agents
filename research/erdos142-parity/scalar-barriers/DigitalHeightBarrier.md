@@ -26,6 +26,8 @@ There is also a direct counting proof of the slightly stronger lower bound F_(j+
 
 The [binary Lean file](BinaryFibonacciCarries.lean) verifies carry transitions, realization by binary columns, the local inequalities for ordered words, telescoping, the explicit Fibonacci weights and last-term dominance. The [standalone finite check](verify_digital_heights.py) also compares the exact sets of carries with those obtained from actual integer APs through eight bits, and tests 618,115 triples across the binary and general-radix constructions.
 
+There is an exact version for finite groups. Among all finite abelian groups G supporting a bit-additive function with a free graph in ℤ×G, the least possible order is F_(j+1). Indeed the same alternating words give F_(j+1) distinct sums Σb_i z_i in G by the carry argument, since it only uses addition and subtraction. Conversely take G cyclic of order F_(j+1) and reduce the Fibonacci weights a_i above. Every nonzero admissible signed sum has absolute value between 1 and Σ_(i=1)^(j−1) F_i=F_(j+1)−1. None vanishes in G. The case j=1 uses the trivial group. [Lean certificate for the modular implication](BinaryFibonacciModulus.lean)
+
 ## A bound for arbitrary disjoint blocks
 
 Group the j positions into consecutive disjoint blocks. Treat the resulting digits as having radices m^(w_i), with each w_i≥1. Let t be the number of blocks. Each block has an arbitrary table; the height is the sum of their oscillations. Pick an integer p≥2 dividing m. Pair off neighboring blocks in order from the bottom. Then
@@ -59,3 +61,11 @@ Now permit F to be a sum of tables on arbitrary intervals of at most w consecuti
     2H+1 ≥ (p/(p−1))^t,     p=m^w .
 
 If w≤j/4, taking logarithms and using log(p/(p−1))≥1/p gives log(2H+1)≥j/(4w m^w). Consequently log(1+H)=O_m(√j) implies w m^w≳_m√j and hence the claimed logarithmic lower bound. Larger w already satisfies that lower bound.
+
+## Disjoint blocks for longer progressions
+
+The width obstruction holds for every fixed k≥3. Choose h minimal with p=m^h≥k−1 and group h consecutive blocks of the original partition into a superblock, ignoring leftovers. Pair those superblocks as in (1). The lower radix M of each pair is divisible by p. With a=M/p the same local height g is defined up to index p+k−2, since p+k−2<2p. Its consecutive slopes satisfy s_(p+i)=s_i for 0≤i≤k−3: each increment takes place inside the same copy of the lower digit, because i+1<p. Use at phase r the vector of k−2 consecutive slopes (s_r,…,s_(r+k−3)) read cyclically. Its directed change is the vector of k−2 successive height defects of the k-term local AP starting at ra. Equal total vectors on comparable words would now give a nonconstant global k-term AP. There are at most (2H+1)^(k−2) total vectors. The same rank bound gives
+
+    (2H+1)^(k−2) ≥ (p/(p−1))^⌊t/(2h)⌋
+
+for t original blocks. In particular reaching any target log(1+H)=O(j^α) for 0<α<1 requires maximal disjoint block width Ω_(k,m)(j^(1−α)). At the Behrend scale α=1/2, the three-term-safe construction above gives the matching upper bound for every k. The longer-progression obstruction is a written proof.
