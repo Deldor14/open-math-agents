@@ -31,6 +31,14 @@ $$
 $$
 Indeed at most one contribution per visited rank is incomplete, each at most $1/a$. Replacing the logarithmic summands by $1/n$ introduces absolute error at most $1/a$, by comparing with $1/(n-1)-1/n$. On any fixed multiplicative window the total error tends to zero since $R(b)=o(b)$. In particular the contact sum in (1) equals the corresponding logarithmic envelope increment up to $o(1)$ for each fixed $\ell$.
 
+In fact, with $S(N)=\sum_{n\le N,\,n\in C}1/n$, there are constants $\kappa\in\mathbb R$ and $c>0$ such that
+$$
+ S(N)=\log U(N)+\kappa+O\!\left(\exp(-c(\log N)^{1/12})\right).
+$$
+The error in (2), including replacement of the logarithms by $1/n$, is at most $(R(b)+2)/a$ on each window. Partition an arbitrary tail $(a,b]$ at $2a,4a,\ldots$ and apply the Kelley–Meka upper bound on each piece. The sum of errors is bounded by a constant times $a^{-1}+\sum_{j\ge0}\exp[-c_0(\log a+j\log 2)^{1/12}]$. An integral comparison and the substitution $v=u^{1/12}$ absorb the resulting polynomial factor into the exponential after reducing $c_0$. Thus $S(N)-\log U(N)$ is Cauchy with the displayed uniform tail bound. This argument for the error term was contributed by the parallel scalar-model research chat. [Bloom and Sisask's proof of the Kelley–Meka estimate](https://arxiv.org/abs/2302.07211).
+
+At every contact the formula yields $R(N)=N\exp(\kappa-S(N))(1+O(\exp(-c(\log N)^{1/12})))$. If the zero-density criterion holds, $T(N)\sim U(N)$ and $R(N)\sim N\exp(\kappa-S(N))$ along all lengths. The contact sequence and constant here still depend on the unknown ranks.
+
 There is also an exact reconstruction of $U$ from the contact bits and the initial ranks through three. Once $u=U(n-1)>1$, at a contact $R(n)$ is the unique integer in $[(n-1)/u,n/u]$. The interval has length less than one and the upper endpoint has floor $R(n)$. Update $U(n)=n/\lfloor n/u\rfloor$ there, and leave it at $u$ elsewhere. For the Roth number $U(3)=3/2$.
 
 ## Subadditivity transfers the comparison to the actual rank
@@ -55,4 +63,4 @@ $$
 $$
 Write $c=|C\cap(a,2N]|$. A contact increases $U$ by at most $1/R(n)$, so $U(2N)-U(a)\le c/R(a)\le cU(a)/a$. By (3) and $T(2N)\le U(2N)$, one has $(1-\delta)(1+a/N)(1+c/a)\ge1$. If $\delta>a/N$, the reciprocal of $(1-\delta)(1+a/N)$ is at least $1+\delta-a/N$; otherwise (4) is automatic. Taking $a=\lfloor\delta N/2\rfloor$ yields $|C\cap[1,2N]|\ge N\delta^2/4-1/N$, also trivially valid if the chosen floor is zero.
 
-[RothContactRecords.lean](./RothContactRecords.lean) verifies the record step, the floor reconstruction and the arithmetic implication in (4). The asymptotic criterion and formula (1) have the written proof above. [Finite integer and rational comparisons](./check_roth_contacts.py) check all prefixes of the 1,024 unit-increment profiles through length 11 and the true interval Roth numbers through 25.
+[RothContactRecords.lean](./RothContactRecords.lean) verifies the record step, the floor reconstruction and the arithmetic implication in (4). [RothContactCount.lean](./RothContactCount.lean) proves (4) directly for the actual interval Roth number and its record lengths, including the squared deficit bound. Its theorem `doubling_of_zero_density` verifies the implication from zero contact density to dyadic rank saturation. The full equivalence and formula (1) have the written proof above. [Finite integer and rational comparisons](./check_roth_contacts.py) check all prefixes of the 1,024 unit-increment profiles through length 11 and the true interval Roth numbers through 25.
