@@ -1,5 +1,7 @@
 """Find the first diameter with equal distances and 3-AP count but unequal ranks."""
 from array import array
+from collections import defaultdict
+from itertools import combinations
 
 
 def visit(n):
@@ -44,11 +46,42 @@ def visit(n):
     return None
 
 
+def first_by_direct_subsets(max_length):
+    """Independent check with distance lists, direct triples and all free subsets."""
+    possibilities = 0
+    for n in range(2, max_length+1):
+        groups = defaultdict(list)
+        for size in range(n-1):
+            for inner in combinations(range(1, n-1), size):
+                sites = (0, *inner, n-1)
+                if sites > tuple(n-1-x for x in reversed(sites)):
+                    continue
+                distances = tuple(sorted(b-a for a, b in combinations(sites, 2)))
+                triples = sum(a+c == 2*b for a, b, c in combinations(sites, 3))
+                groups[distances, triples].append(sites)
+        for hosts in groups.values():
+            if len(hosts) < 2:
+                continue
+            ranks = set()
+            for sites in hosts:
+                possibilities += 1
+                ranks.add(next(k for k in reversed(range(len(sites)+1))
+                               if any(all(a+c != 2*b for a, b, c in combinations(s, 3))
+                                      for s in combinations(sites, k))))
+            if len(ranks) > 1:
+                return n, possibilities
+    return None, possibilities
+
+
 if __name__ == "__main__":
     for width in range(1, 19):
         pair = visit(width)
         if pair:
             print(f"first length {width}; hosts, ranks and unordered triples:", pair)
+            independent, possibilities = first_by_direct_subsets(width)
+            assert width == independent == 14
+            print(f"Independent subset check: first length {independent}; "
+                  f"{possibilities} hosts in ambiguous named-data classes examined")
             break
     else:
         raise ValueError("Missing the explicit pair in [0,18)")

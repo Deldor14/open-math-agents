@@ -77,9 +77,28 @@ theorem equal_count_different_capacity :
   · apply certify_rank _ {0,2,6,7,11,13,17} <;> decide +kernel
   · apply certify_rank _ {0,2,6,11,13,17} <;> decide +kernel
 
+def sevenA : List ℕ := [0,1,3,6,8,9,13]
+def sevenB : List ℕ := [0,1,5,7,8,10,13]
+
+def pairCountsThrough (xs : List ℕ) (n : ℕ) : List ℕ :=
+  let ds := xs.flatMap fun x => xs.map fun y => (x:ℤ)-y
+  (List.range (n+1)).map fun d => ds.count (d:ℤ)
+
+/-- Both hosts lie in [0,14), so the nonnegative representative of each
+possible pair distance occurs in the displayed list of counts. -/
+theorem pair_in_fourteen :
+    (∀ x ∈ sevenA ++ sevenB, x < 14) ∧
+    pairCountsThrough sevenA 13 = pairCountsThrough sevenB 13 ∧
+    (signedDefects sevenA).count 0 = 13 ∧ (signedDefects sevenB).count 0 = 13 ∧
+    addRothNumber sevenA.toFinset = 6 ∧ addRothNumber sevenB.toFinset = 5 := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_⟩
+  · apply certify_rank _ {0,1,6,8,9,13} <;> decide +kernel
+  · apply certify_rank _ {0,1,5,7,8} <;> decide +kernel
+
 #print axioms middle_bound
 #print axioms capacities
 #print axioms equal_outer_defects
 #print axioms first_discrepancy
 #print axioms equal_count_different_capacity
+#print axioms pair_in_fourteen
 end Erdos142IntegerTail
