@@ -24,7 +24,7 @@ def frame(k):
     return alphabet, rows
 
 
-def audit(k, digits):
+def audit(k, digits, mark_all=False):
     u, v = tags(digits)
     t = max(u | v)
     alphabet, rows = frame(k)
@@ -32,7 +32,8 @@ def audit(k, digits):
     alphabet = {x-min(alphabet) for x in alphabet}
     diameter = 1001*scale*(t+1)+1
     anchor = diameter//2+10*scale*(t+1)
-    f = {0, diameter} | {anchor+x for x in rows} | {diameter-anchor-x for x in rows}
+    scaffold = {anchor+scale*i+x for i in (u if mark_all else {0}) for x in rows}
+    f = {0, diameter} | scaffold | {diameter-x for x in scaffold}
     f.update(anchor+scale*i+1 for i in u)
     f.update(diameter-anchor-scale*i-1 for i in v)
     hosts = [{a+b for a in alphabet for b in sites}
@@ -40,7 +41,8 @@ def audit(k, digits):
     assert all(len(host) == len(f)*len(alphabet) for host in hosts)
     a, b = hosts
     assert all(sum(x**j for x in a) == sum(x**j for x in b) for j in range(digits))
-    assert bool(progressions(a, k)) and not progressions(b, k)
+    assert len(progressions(a, k)) >= (len(u) if mark_all else 1)
+    assert not progressions(b, k)
     assert (Counter(y-x for x,y in combinations(sorted(a), 2))
             == Counter(y-x for x,y in combinations(sorted(b), 2)))
     print(k, digits, len(a), len(progressions(a, k)))
@@ -49,3 +51,4 @@ def audit(k, digits):
 if __name__ == "__main__":
     for length in (3, 4, 5, 6):
         audit(length, 4)
+        audit(length, 3, mark_all=True)
