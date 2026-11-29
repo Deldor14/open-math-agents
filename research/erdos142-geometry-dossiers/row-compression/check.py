@@ -60,3 +60,18 @@ for eta in [F(1, 1000), F(1, 200), F(1, 100)]:
     loss = F(63227, 113280) - integral(perturbed, sorted(nodes+[cross]))
     assert loss == (F(2, 3)+eta)*(b-cross)**2/2
 print('49 exact hexagon slices and 3 exact stability triangles.')
+
+ceiling = 1 - F(3, 4) - shift(b) - shift(F(5, 8))
+assert ceiling == F(67, 540)
+assert F(63227, 113280) - ceiling*b - F(3, 4)*(1-b) == F(14569, 339840)
+
+# Right compression of every three nonempty subsets of six state cells.
+# Open cells at distance 1/6 in coordinates reflected from the upper endpoint.
+sets6 = [tuple(i for i in range(6) if mask & (1 << i)) for mask in range(1, 64)]
+allowed = 0
+for A, B, C in combinations_with_replacement(sets6, 3):
+    if any(4*(i+j+k) < 45 < 4*(i+j+k+3) for i in A for j in B for k in C):
+        continue
+    assert 4*(len(A)+len(B)+len(C)) <= 45
+    allowed += 1
+print(f'State compression: {allowed} admissible unordered triples among 43680.')
