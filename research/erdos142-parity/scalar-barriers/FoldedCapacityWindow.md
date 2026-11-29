@@ -23,3 +23,21 @@ The only unmatched part of E' before normalization is ge+S as opposed to −ge+S
 For d<10¹⁸ use the unmodified [last-bin frame](LastFoldedBin.md) at diameter ℓ. Its gap r₃(floor(10⁻⁶√ℓ)) suffices after enlarging the absolute constant because d is bounded. In the larger-d construction h is within absolute constant factors of d, and t is within constant factors of √(ℓ/d). Applying Behrend's lower bound separately to both gives the stated uniform estimate. All data concern arbitrary hosts in an interval; the exponent of the deficit of the full interval Roth number is still unknown.
 
 [Lean verification of the unpadded frame for all 3-free tag sets](FoldedBandDefects.lean). The projection, the full list of band defects and the resulting avoidance theorem are kernel-checked. Padding, the ambiguity bounds and their asymptotic interpretation are written proofs.
+
+### The actual interval density deficit is visible at the final bin
+
+Let H(ℓ,s) denote the same maximum with the additional requirement that one host is entirely 3-free. Put R(n)=r₃(n), D(n)=log(n/R(n)). For all the nontrivial windows above one has, with absolute additive constants,
+
+    (D(ℓ+1)+D(d+1))/2 − O(1)
+        ≤ log(sqrt(ℓ d)/H(ℓ,s))
+        ≤ D(ℓ+1)+D(d+1)+O(1).
+
+Indeed the exceptional sums in the upper-bound proof belong to the 3-free host, as do all original sums, so replace their two cardinality bounds by R(d+1) and R(ℓ+1). For hosts free on the reflected side apply the same proof with the reflected factor. This gives the finite upper bound H²≤R(ℓ+1)R(d+1). Both cardinal comparisons are [checked in Lean](FoldedWindowUpper.lean) for arbitrary enclosing finite sets after centering the factors. When a center is half-integral one may double coordinates to center on integers and use enclosing arithmetic progressions with step two. Their ranks are exactly the corresponding interval ranks by affine bijection.
+
+For the lower construction with d large, its gap is at least 2R(h)R(t), h comparable to d and t comparable to √(ℓ/d), with fixed absolute constants. Thus its log deficit is at most D(h)+D(t)+O(1). For any 1≤m≤n, interval partition gives R(n)≤⌈n/m⌉R(m), so D(m)≤D(n)+log 2. Apply this with h≤d+1 and t≤ℓ+1. The unmodified last-bin frame gives the same conclusion for bounded d. This proves the displayed bounds.
+
+In particular, **if just the last distinguishing bin is missing**, d equals 2 or 3 according to parity, and
+
+    D(ℓ)/2−O(1) ≤ log(√ℓ/H_last(ℓ)) ≤ D(ℓ)+O(1).
+
+Consequently the liminf and limsup of log log(√ℓ/H_last(ℓ))/log log ℓ are exactly those of log D(ℓ)/log log ℓ. This statement applies at every sufficiently large integer length, without assuming regular variation of R or a conjectural deficit exponent. Roth's theorem gives D(ℓ)→∞, so the logarithms are eventually defined. Computing either exponent explicitly remains open.
