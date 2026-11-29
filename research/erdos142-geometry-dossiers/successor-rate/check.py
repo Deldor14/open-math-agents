@@ -15,7 +15,7 @@ def endpoints(i, n, D, W, G):
     assert 0 <= a <= b < D*n and 0 <= c <= d < D*n
     return tuple(divmod(y, D) for y in (a,b,c,d))
 
-def certify(w, g, n):
+def certify(w, g, n, with_vector=False, initial_steps=None):
     D = 6*lcm(w.denominator, g.denominator)
     W, G = int(w*D), int(g*D)
     kink = w/(2*(g+2*w))
@@ -39,6 +39,8 @@ def certify(w, g, n):
             raw.append(2*(b-a)+d-c)
         if step < 16:
             peak = max(raw)
+            if initial_steps is not None and step < 4:
+                initial_steps.append((v, list(raw), 8*W*n*D))
             v = [x*10**11//peak for x in raw]
             assert min(v)>0
     den = 8*W*n*D
@@ -46,7 +48,8 @@ def certify(w, g, n):
     high = max(-((-x*10**12)//(den*y)) for x,y in zip(raw,v))
     jump = max(abs(x-y) for x,y in zip(v,v[1:]))
     error = -((-jump*10**12)//(n*min(v)))
-    return F(low-error,10**12), F(high+error,10**12)
+    bounds = F(low-error,10**12), F(high+error,10**12)
+    return (bounds, v) if with_vector else bounds
 
 if __name__ == '__main__':
     old = certify(F(27,40),-F(17,100),472*64)

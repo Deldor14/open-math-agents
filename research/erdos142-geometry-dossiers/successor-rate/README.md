@@ -36,3 +36,5 @@ The new lower rate r gives a strictly smaller exponent than 2.08585583 by checki
 Run `python3 check.py` with the standard library. Rate.lean contains four local arithmetic lemmas. The analytic interpolation bound, the volume comparison and the deduction for integers are in the written proof.
 
 The four local lemmas compile under Lean 4.33.1 with propext, Classical.choice and Quot.sound. The old and new operator bounds are integer certificates, separate from those Lean lemmas.
+
+For both parameter pairs the prescribed displacement actually attains the maximum at every finite depth even among history-dependent choices with free middle rows. [Adaptive optimality and its certificate](Adaptive.md)
