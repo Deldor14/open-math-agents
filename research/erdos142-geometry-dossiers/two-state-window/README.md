@@ -48,3 +48,5 @@ The four local lemmas compile with Lean 4.33.1 and Mathlib. Their reported axiom
 An adjustment of the displacement depending on the second state subsequently improves the certified integer exponent to **2.08585534** and separates it from both earlier two-state choices. [Displacement proof and rate comparisons](Displacement.md)
 
 The optimization over measurable displacement policies admits one stationary selector and one starting state attaining its exponential volume rate. [Policy approximation and two-step alignment](Policies.md)
+
+For the feedback −3/2000 the full policy optimum now has a [two-sided certified enclosure](Ceiling.md). The [quantitative near-optimal blocks](OptimalBlocks.md) preserve a fixed proportion of Λᵈ in growing dimension and give an interval lower bound at the limiting coefficient with an explicit order of remainder.
