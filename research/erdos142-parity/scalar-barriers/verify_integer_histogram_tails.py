@@ -1,5 +1,5 @@
 """Reconstruct integer hosts from outer data and check two sharpness families."""
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 
 
@@ -83,6 +83,34 @@ def rank(sites):
                 if any(free(set(s)) for s in combinations(sites, k)))
 
 
+def check_folded(tests):
+    pairs = 0
+    for ell in range(1, 15):
+        classes = defaultdict(list)
+        for k in range(ell):
+            for inner in combinations(range(1, ell), k):
+                sites = (0, *inner, ell)
+                if sites > tuple(ell-x for x in reversed(sites)):
+                    continue
+                ds = tuple(sorted(y-x for x, y in combinations(sites, 2)))
+                classes[ds].append(sites)
+        for hosts in classes.values():
+            for a, b in combinations(hosts, 2):
+                base = None
+                for cs in tests:
+                    _, differences = counts_by_size(cs)
+                    j = min(i for i, v in differences.items() if v)
+                    ha, hb = histogram(a, cs), histogram(b, cs)
+                    first = next(i for i in range(len(ha)//2)
+                                 if ha[i]+ha[-i-1] != hb[i]+hb[-i-1])
+                    index = exact_divide(first, j)
+                    assert index <= (ell-2)//2
+                    assert base is None or base == index
+                    base = index
+                pairs += 1
+    return pairs
+
+
 def main():
     tests = [(1, 1, -2), (-1, -1, 2), (1, 1, 1, -3), (1, -1, 2, 2, -4),
              (1, -1, 2, -2, 3, 3, -6)]
@@ -121,6 +149,8 @@ def main():
         assert first == last == j*(h0-4*w)
     print(f"{total} reconstructions, {exact} exact-depth checks; "
           "padded capacities 15 and 14, first discrepancy at depth 924 J")
+    print(f"All {check_folded(tests)} noncongruent homometric pairs through diameter 14 "
+          "distinguished by one unsigned tail of each of five tests")
 
 
 if __name__ == "__main__":
