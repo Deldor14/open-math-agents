@@ -85,6 +85,48 @@ def distances (S : Finset ℕ) : Multiset ℕ :=
 set_option maxRecDepth 10000 in
 theorem same_distances : distances A = distances B := by decide +kernel
 
+/-- Verify a proposed rank with a free witness and an upper search certificate. -/
+theorem certifiedRank (xs : List ℕ) (T : Finset ℕ) (r : ℕ)
+    (sub : T ⊆ xs.toFinset) (free : ThreeAPFree (T : Set ℕ))
+    (size : T.card = r) (upper : canChoose (r+1) [] xs = false) :
+    addRothNumber xs.toFinset = r := by
+  have lo := free.le_addRothNumber sub
+  obtain ⟨S, hS, card, hfree⟩ := addRothNumber_spec xs.toFinset
+  have hi : ¬ r+1 ≤ S.card := by
+    intro h
+    have hit := search_complete S hfree (r+1) [] xs S (by simp) (Subset.rfl)
+      (fun x hx => List.mem_toFinset.mp (hS hx)) h
+    exact Bool.noConfusion (upper.symm.trans hit)
+  omega
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem folded_1_0 : addRothNumber ([0, 1, 3, 17, 18, 20, 35, 36, 38] : List ℕ).toFinset = 8 := by
+  apply certifiedRank _ {0,1,3,17,20,35,36,38} _
+  all_goals decide +kernel
+
+#print axioms folded_1_0
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem folded_1_1 : addRothNumber ([0, 1, 3, 18, 19, 21, 35, 36, 38] : List ℕ).toFinset = 7 := by
+  apply certifiedRank _ {0,1,3,21,35,36,38} _
+  all_goals decide +kernel
+
+#print axioms folded_1_1
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem folded_2_0 : addRothNumber ([0, 1, 2, 4, 5, 17, 18, 19, 21, 22, 36, 37, 38, 40, 41] : List ℕ).toFinset = 10 := by
+  apply certifiedRank _ {0,1,4,5,17,18,22,37,38,41} _
+  all_goals decide +kernel
+
+#print axioms folded_2_0
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem folded_2_2 : addRothNumber ([0, 1, 2, 4, 5, 19, 20, 21, 23, 24, 36, 37, 38, 40, 41] : List ℕ).toFinset = 9 := by
+  apply certifiedRank _ {0,1,4,5,19,21,24,36,40} _
+  all_goals decide +kernel
+
+#print axioms folded_2_2
 #print axioms A_free
 #print axioms roth_23
 #print axioms B_capacity
