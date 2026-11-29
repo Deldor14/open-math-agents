@@ -39,3 +39,49 @@ To transport a two-step policy, start the second path with the same displacement
 Since 0≤V−λ² A²V≤1+λ‖A1‖∞, along λ increasing to 1/Λ the functions V/b are uniformly close to λ²A²(V/b). The latter have a common Lipschitz bound by the two-row alignment, and a uniform bound on their values. Arzelà–Ascoli yields a subsequential uniform limit h≥0 of norm one. The operator A is nonexpansive in sup norm, since total accepted row length is at most one. Passing to the limit in the equation for V/b gives Ah=Λh. The alignment also makes h Lipschitz. Choose X* where h is one. For every X take the smallest maximizing displacement for the continuous action integral of h. This choice is Borel: it is at most a fixed a exactly when the maximum on [0,a] equals the unrestricted maximum. For this selector π, T_π h=Λh. Iterating gives the asserted lower volume on every horizon, while M_k supplies the upper rate. This proof concerns the geometric optimization and does not provide the maximizing function numerically.
 
 The analytic conclusions are written proofs. alignment.py verifies the two translation identities in 1,152 exact chart calculations. Two local ordering lemmas in Policy.lean compile in Lean 4.33.1, with only propext, Classical.choice and Quot.sound.
+
+## Uniformity at every initial state and an explicit finite-depth error
+
+In fact the same stationary selector π attains Λ at **every** initial state, including (0,0). For both feedbacks the eigenfunction normalized above satisfies h≥10⁻⁸ everywhere. Consequently
+```
+10⁻⁸ Λᵏ ≤ T_πᵏ1(X) ≤ Aᵏ1(X) ≤ 10⁸ Λᵏ    for all X and k.
+M_k^(1/k) 10^(−8/k) ≤ Λ ≤ M_k^(1/k)        for k≥1.
+```
+The constants here are deliberately coarse. The last enclosure makes the convergence of the finite-horizon normalized maxima effective in k.
+
+First hold s fixed and vary only t. In the preceding coupling, after the first matched branch the two state coordinates already agree. Thus |Ah(s,t)−Ah(s,t′)|≤2|e||t−t′|/w. Let (s*,t*) maximize h. The previous two-step estimate at fixed t and the one-step estimate at fixed s give
+```
+h(s,t) ≥ 1 − 4|e|/(wΛ)
+           − (1+4|e|/w+2|g|/w) |s−s*|/Λ².
+```
+The certified examples give Λ>0.58 for either feedback. For |s−s*|≤1/16 the right side is greater than 1/2. The intersection of that strip with I has length at least 1/16 and the estimate holds for all t.
+
+From any starting state, take three direct branches with displacements 0,0,1/4. Require the successive first state coordinates to be in J₁=(−1/8,−1/16), J₂=(1/5,9/40), J₃=(9/16,19/32). On each of the three legs the whole next interval is attained with constant density 1/(2w) in the next state. This follows by solving the affine direct update for the primary row and checking its strict bounds. For the first leg split the source state at s=0, where its active cap changes. The inequalities are affine between the corners tested in alignment.py. The second state entering step two is the original first coordinate in I, and that entering step three is in J₁.
+
+At step four average the three displacements 0,1/8,1/4, using the reflected branch. The Bellman maximum dominates this average. For s∈J₃ its state cap is above one and the three open reflected primary intervals cover (1/2,1). At every such source, the affine reflected state map covers all I as y ranges from 1/2 to 1. Its second coordinate −2s is in J. Thus the averaged action dominates density 1/(12w) in the first state coordinate on all I. For a nonnegative payoff bounded below by b on a vertical strip of width l, these four steps give A⁴f≥c b l at every starting state, with
+```
+c=|J₁| |J₂| |J₃| / ((2w)³ 12w) ≥ 1/1966080.
+```
+Apply this to the strip where h≥1/2 and use Λ≤1 to conclude h≥c/32>10⁻⁸. The volume estimates follow by applying the monotone homogeneous operators to h≤1≤10⁸h. Taking the supremum and kth roots gives the displayed finite-depth enclosure.
+
+## One regular stationary feedback can approximate the rate at every horizon
+
+A stronger approximation holds for the model above. For every ε>0 there is a single displacement q, the clipping of a rational-coefficient polynomial in (s,t), such that for **every** initial state and every k its normalized survival satisfies
+```
+T_qᵏ1(X) ≥ c₀ Λᵏ exp(−εk),
+```
+where c₀>0 is independent of ε and k. Unlike a fresh approximation at each horizon, q can be used unchanged at all depths. This justifies searching stationary regular displacement formulas for the exponential volume optimum.
+
+It suffices to use 0≤p≤r(s)=max(0,min(s,1/2)). For negative s only direct rows occur and p=0 includes all of them. For 0≤s<1/2 and p≥s only the direct branch is available under the cap. Reducing p to s includes its retained rows with the same direct successor. Thus the stationary optimizer π may be clipped to this range. For every such displacement the direct interval (p,p+1/16) survives at every state, including the successor-state cutoff. For s<0 use p=0 and 1/2+s≥1/8. For s≥0 use p≤s, gs≤0 and p≤1/2 in the upper successor bound. The global lower bound is −w/3−5|g|/8−5|e|/4>−3/8. The remaining corner inequalities are checked in alignment.py.
+
+Put m₀=10⁻⁸, a=m₀/16. Then m₀≤h≤1, T_q h≥a and a≤ρ(X)=(T_q h)(X)/h(X)≤Λ for every allowed policy q. Normalize its subprobability kernel by Q(X,dY)=T_q(X,dY)h(Y)/(T_q h)(X). For any two fixed successive branch signs h₁,h₂∈{1,−2}, the map from the two primary rows to the final pair (s₂,t₂) is affine with absolute Jacobian 4w²|h₁|h₂². Indeed t₂=h₂s₁, with s₁ having first-row slope 2wh₁, and s₂ has second-row slope 2wh₂. Measurable displacements only restrict the domain of this map within each branch pair. Summing over the four branch pairs, the unnormalized two-step law has density at most 1/w² with respect to plane Lebesgue measure. Each normalization contributes at most 1/a. In particular all Q marginal laws at times j≥2 have densities bounded by 1/(w²a²), regardless of the initial state and of q.
+
+The one-row threshold comparison yields 0≤Λh−T_q h≤3|π−q| since h takes values in [0,1]. Thus log Λ−log ρ≤3|π−q|/(a m₀). The product identity
+```
+T_qᵏh(X)=h(X) E_Q [ ∏_(j=0)^(k−1) ρ(X_j) ]
+```
+follows by successive cancellation of the factors h. Jensen's inequality and the density bound give, for every k,
+```
+T_qᵏ1(X) ≥ m₀ (a/Λ)² Λᵏ exp(−k C ‖π−q‖₁),   C=3/(w² a³ m₀).
+```
+The norm is for ordinary plane Lebesgue measure on the state rectangle. The first two factors use the pointwise lower bound on ρ. Approximate π in this L¹ norm by a continuous function, then uniformly by a polynomial, then approximate its coefficients by rationals. Pointwise clipping to [0,r(s)] preserves convergence and gives a Lipschitz displacement with a fixed formula. Choosing the error below ε/C proves the assertion. The numerical constants are chosen for existence and are too large to evaluate the optimal rate efficiently by this estimate alone.
