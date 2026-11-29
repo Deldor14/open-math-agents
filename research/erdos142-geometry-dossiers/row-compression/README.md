@@ -31,3 +31,33 @@ At state 0 choose the direct interval (1/4,3/10) and compare its compression (0,
 The proof of the profile theorem uses Macbeath in writing. The companion rational checker verifies the extremizing cap at every breakpoint, the integral, the angular example, and exhaustive cell comparisons on a small grid.
 
 Three local lemmas in Compression.lean compile with the project environment (Lean 4.33.1). They isolate the unique multiple of the period, the length inequality after applying Macbeath, and sufficiency for an affine cap. Each reports only propext, Classical.choice and Quot.sound. The sumset theorem and the integral optimization are used in the written argument. The related earlier use of circle sumsets for planar angular widths is due to eilamc14 in desk note 178563.
+
+## Uniqueness and sharp stability for profiles positive almost everywhere
+
+Write C(s)=3/4+p(s), a₀=107/135, t=p+m and t₀=min(C,1/2+a₀s). Let δ be the deficit of ∫m from 63227/113280. There is an absolute constant K for this calibrated model such that
+```
+‖m−(t₀−p)‖₂ ≤ K √δ .
+```
+Consequently the maximizer is unique up to null sets. Even an L¹ estimate cannot improve the exponent 1/2 uniformly. The proof gives existence of K rather than a numerical value.
+
+Normalize central states by s=bu, −1≤u≤1. On the hexagon |u|,|v|,|u+v|≤1 put R(u,v)=max(|u|,|v|,|u+v|), and extend by zero outside. The measure R(u,v)du dv/2 is a probability law with three uniform marginals for (u,v,−u−v), invariant under their permutations. Indeed at fixed 0≤u≤1 the slice integral is u²+2∫ᵤ¹ r dr=1. Reflection gives the same for negative u. It has positive density almost everywhere in the hexagon. Uniform zero-sum couplings are a classical subject. This explicit full-support density supplies both an equality test and a stability bound here.
+
+Define Pf(u)=∫R(u,v)f(v)dv. On L¹[−1,1] the operator is compact. Its columns vary continuously in L¹, uniformly in v: moving v by h changes the endpoints of the allowable u interval by at most |h| each, and changes the maximum of the three absolute values by at most |h| on the overlap. Approximating each column by a nearby column on a finite partition gives finite-rank approximations in operator norm.
+
+The kernel of I+2P consists of the functions u↦cu. Such a function lies in the kernel by symmetry of the other two conditional states. Conversely any kernel element is bounded since f=−2Pf and R≤1. With expectation under the above law and U,V,W its three coordinates, permutation symmetry gives
+```
+E[(f(U)+f(V)+f(W))²] = 3 E[f(U)((I+2P)f)(U)].
+```
+It follows that f(u)+f(v)+f(−u−v)=0 almost everywhere inside the hexagon. Around any interior u, average the equation in v against a smooth density supported inside a small interval where all three coordinates are interior. This expresses f locally almost everywhere as a constant plus a smooth convolution. Its smooth representative satisfies the equation everywhere in the interior by continuity. Taking the mixed u,v derivative shows f″(−u−v)=0. Every interior state occurs in this way, and substitution at zero removes the constant term.
+
+Compactness gives a constant c with dist₁(f,span{u})≤c‖(I+2P)f‖₁. Otherwise subtract a best approximation and normalize a counterexample sequence to have norm and distance one and residual tending to zero. Since f=(I+2P)f−2Pf, it has a convergent subsequence. Its limit would have distance one and lie in the kernel.
+
+The deficit splits into two nonnegative terms b−∫_[−b,b]t and ∫_[b,5/8](C−t). For f(u)=t(bu)−1/2, the sum of three copies under the hexagon law is nonpositive almost surely by the profile inequality. Its negative expectation equals 3(b−∫_[−b,b]t)/(2b). Conditional expectation therefore gives ‖(I+2P)f‖₁=O(δ). There exists a slope a with
+```
+∫_[−b,b] |t(s)−1/2−as| ds = O(δ).
+```
+The slopes so chosen are uniformly bounded because t and δ are bounded. On the left of b the integral of (1/2+as−C(s))₊ is O(δ) by t≤C. On the right the integral of (C(s)−1/2−as)₊ is also O(δ). For the latter apply t(s)+2t(−s/2)≤3/2 almost everywhere, using −s/2 inside the central interval, then integrate C−t on the tail and the central error at −s/2.
+
+At b the two lines 1/2+as and C(s)=3/4+17s/135 differ by (a−a₀)b. The latter formula for C holds in a fixed neighborhood on both sides. If a>a₀, the positive part on the left stays at least half its value at b on an interval of length at least c₁|a−a₀|. If a<a₀ use the right positive part instead. A uniform c₁>0 exists by the uniform bound on slopes and the fixed neighborhood. Thus |a−a₀|=O(√δ). On the central interval the squared L² error against 1/2+as is O(δ) by the L¹ estimate and uniform boundedness. On the tail the same follows from 0≤C−t and its integral bound. Adjusting the central slope from a to a₀ proves the stated L² estimate.
+
+For sharpness use t=min(C,1/2+(a₀+η)s) for small positive η. It remains admissible and positive in length. The crossing moves from b to b′=(1/4)/(2/3+η); all other affine pieces keep their order. The central affine perturbation integrates to zero before clipping. Its clipped triangle has area δ=(2/3+η)(b−b′)²/2, whereas on [−b,0] the L¹ difference is ηb²/2. This establishes sharpness even in L¹. The argument concerns primary length profiles of positive sections. It places no stability requirement on the position of the points within a section.

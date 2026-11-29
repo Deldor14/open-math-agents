@@ -44,3 +44,19 @@ for A, B, C in combinations_with_replacement(sets, 3):
             assert len(A) + len(B) + len(C) <= target
         trials += 1
 print(f'Exact maximum 63227/113280, weighted difference 9/1600, {trials} cell comparisons.')
+
+def slice_density(u, v):
+    return max(abs(u), abs(v), abs(u+v))
+
+for j in range(49):
+    u = F(j, 48)
+    # On each interval the maximum is affine.
+    assert integral(lambda v: slice_density(u, v), [-1, -u, 0, 1-u]) == 1
+    for v in [-1, -u, 0, 1-u]:
+        assert slice_density(u, v) == slice_density(v, -u-v)
+for eta in [F(1, 1000), F(1, 200), F(1, 100)]:
+    cross = F(1, 4)/(F(2, 3)+eta)
+    perturbed = lambda s: min(F(3, 4), affine(s)+eta*s-shift(s))
+    loss = F(63227, 113280) - integral(perturbed, sorted(nodes+[cross]))
+    assert loss == (F(2, 3)+eta)*(b-cross)**2/2
+print('49 exact hexagon slices and 3 exact stability triangles.')
