@@ -66,14 +66,18 @@ assert minf>0
 js=max(abs(x-y) for row1,row2 in zip(v,v[1:]) for x,y in zip(row1,row2))
 jt=max(abs(x-y) for row in v for x,y in zip(row,row[1:]))
 hi=count=0
+node_upper=[]
 for i in range(n+1):
     z=i-3*n//8
     low,high=primitive_at(v,i,1),primitive_at(v,i,-2)
     ps=actions(z)
+    row_bound=0
     for j,nt in enumerate(tcoords):
         best=max(operator(z,nt,P,low,high) for P in ps)
-        hi=max(hi,-((-unit*best)//(den*v[i][j])))
+        row_bound=max(row_bound,-((-unit*best)//(den*v[i][j])))
         count+=len(ps)
+    node_upper.append(row_bound)
+hi=max(node_upper)
 w,g,e=F(W,D),F(G,D),F(E,D)
 assert 2*(g+2*w)**2/(2*w)+2*(2*g+4*w)**2/(4*w)<=8
 assert abs(g)<=g+2*w and 2*abs(g)<=2*g+4*w
@@ -88,3 +92,23 @@ allow=(allow_s+allow_t+allow_action)/minf
 upper=hi-((-unit*allow.numerator)//allow.denominator)
 print(count,'exact nodal action evaluations; upper per trillion',upper,flush=True)
 assert upper<=580548540703
+
+# These per-strip bounds use the same exact evaluations.
+local=0
+for i in range(n):
+    left,right=F(i,n)-F(3,8),F(i+1,n)-F(3,8)
+    if right<=0:
+        ss=(g*g+(g+2*w)**2)*Ls/(2*w)+(abs(g)+abs(g+2*w))*Lt/w
+        tt=e**2*Ls/w
+        theta=0
+    else:
+        ss=8*Ls+20*Lt
+        tt=3*e**2*Ls/w
+        u=min(F(1,2),right)
+        width=min(F(1,4),u)
+        theta=12*w*width**2*Ls
+    penalty=(ss/(8*n**2)+tt/(2*m**2)+F(theta,8*H**2))
+    penalty/=min(min(v[i]),min(v[i+1]))
+    local=max(local,max(node_upper[i:i+2])-((-unit*penalty.numerator)//penalty.denominator))
+print('Stripwise upper per trillion',local)
+assert local<=580512867272<=upper
