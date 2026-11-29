@@ -48,4 +48,4 @@ For general d, take an odd g comparable to d with a sufficiently small k-depende
 
 For the opposite inequality, delete the asymmetric rows or columns and multiply the two deletion bounds. Their product is the cardinality of the host times the cardinality of the exceptional subsum. Both are k-free subsets of intervals, respectively of lengths ℓ+1 and at most d+1, so H_k²≤R(ℓ+1)R(d+1). This uses only hereditary freeness, uniqueness of sums and invariance under reflection. The numerical deficit exponent of R remains undetermined.
 
-[Kernel certificate for the small offset cases](FoldedColorChecks.lean). It covers every integer starting band and each possible step, for four and five terms in both parities; the bounded endpoint predicate excludes runs leaving the band range. Only the three standard Lean axioms are used.
+[Kernel certificate for the small offset cases](FoldedColorChecks.lean). It covers every integer starting band and each possible step, for four and five terms in both parities; the bounded endpoint predicate excludes runs leaving the band range. The axiom audit reports only propext for each of these two theorems.
