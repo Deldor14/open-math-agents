@@ -120,5 +120,57 @@ theorem capacity_2_2 (v : ℕ) (hv : 15 ≤ v) :
 
 #print axioms capacity_2_2
 
+theorem detection_1_0 (v : ℕ) (hv : 13 ≤ v) :
+    addRothNumber ((layers {0,2,5} 1 0).image (encode v)) = 9 := by
+  let S := layers {0,2,5} 1 0
+  have hb : ∀ p ∈ S, 2*p.2 < 13 := by decide +kernel
+  have eq : S.image (encode 37) = ([0, 2, 5, 37, 39, 42, 75, 77, 80] : List ℕ).toFinset := by decide +kernel
+  calc
+    _ = addRothNumber S := rank S v (fun p hp => lt_of_lt_of_le (hb p hp) hv)
+    _ = addRothNumber (S.image (encode 37)) := (rank S 37 (fun p hp =>
+      lt_of_lt_of_le (hb p hp) (by decide))).symm
+    _ = _ := eq ▸ Erdos142ExactHomometric23.detect_1_0
+
+#print axioms detection_1_0
+
+theorem detection_1_1 (v : ℕ) (hv : 13 ≤ v) :
+    addRothNumber ((layers {0,2,5} 1 1).image (encode v)) = 8 := by
+  let S := layers {0,2,5} 1 1
+  have hb : ∀ p ∈ S, 2*p.2 < 13 := by decide +kernel
+  have eq : S.image (encode 37) = ([0, 2, 5, 38, 40, 43, 75, 77, 80] : List ℕ).toFinset := by decide +kernel
+  calc
+    _ = addRothNumber S := rank S v (fun p hp => lt_of_lt_of_le (hb p hp) hv)
+    _ = addRothNumber (S.image (encode 37)) := (rank S 37 (fun p hp =>
+      lt_of_lt_of_le (hb p hp) (by decide))).symm
+    _ = _ := eq ▸ Erdos142ExactHomometric23.detect_1_1
+
+#print axioms detection_1_1
+
+theorem detection_2_0 (v : ℕ) (hv : 35 ≤ v) :
+    addRothNumber ((layers {0,3,7,12,15} 2 0).image (encode v)) = 13 := by
+  let S := layers {0,3,7,12,15} 2 0
+  have hb : ∀ p ∈ S, 2*p.2 < 35 := by decide +kernel
+  have eq : S.image (encode 37) = ([0, 3, 7, 12, 15, 37, 40, 44, 49, 52, 76, 79, 83, 88, 91] : List ℕ).toFinset := by decide +kernel
+  calc
+    _ = addRothNumber S := rank S v (fun p hp => lt_of_lt_of_le (hb p hp) hv)
+    _ = addRothNumber (S.image (encode 37)) := (rank S 37 (fun p hp =>
+      lt_of_lt_of_le (hb p hp) (by decide))).symm
+    _ = _ := eq ▸ Erdos142ExactHomometric23.detect_2_0
+
+#print axioms detection_2_0
+
+theorem detection_2_2 (v : ℕ) (hv : 35 ≤ v) :
+    addRothNumber ((layers {0,3,7,12,15} 2 2).image (encode v)) = 15 := by
+  let S := layers {0,3,7,12,15} 2 2
+  have hb : ∀ p ∈ S, 2*p.2 < 35 := by decide +kernel
+  have eq : S.image (encode 37) = ([0, 3, 7, 12, 15, 39, 42, 46, 51, 54, 76, 79, 83, 88, 91] : List ℕ).toFinset := by decide +kernel
+  calc
+    _ = addRothNumber S := rank S v (fun p hp => lt_of_lt_of_le (hb p hp) hv)
+    _ = addRothNumber (S.image (encode 37)) := (rank S 37 (fun p hp =>
+      lt_of_lt_of_le (hb p hp) (by decide))).symm
+    _ = _ := eq ▸ Erdos142ExactHomometric23.detect_2_2
+
+#print axioms detection_2_2
+
 #print axioms rank
 end FoldedLayerRank

@@ -127,6 +127,38 @@ theorem folded_2_2 : addRothNumber ([0, 1, 2, 4, 5, 19, 20, 21, 23, 24, 36, 37, 
   all_goals decide +kernel
 
 #print axioms folded_2_2
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem detect_1_0 : addRothNumber ([0, 2, 5, 37, 39, 42, 75, 77, 80] : List ℕ).toFinset = 9 := by
+  apply certifiedRank _ {0,2,5,37,39,42,75,77,80} _
+  all_goals decide +kernel
+
+#print axioms detect_1_0
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem detect_1_1 : addRothNumber ([0, 2, 5, 38, 40, 43, 75, 77, 80] : List ℕ).toFinset = 8 := by
+  apply certifiedRank _ {0,2,5,38,43,75,77,80} _
+  all_goals decide +kernel
+
+#print axioms detect_1_1
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem detect_2_0 : addRothNumber ([0, 3, 7, 12, 15, 37, 40, 44, 49, 52, 76, 79, 83, 88, 91] : List ℕ).toFinset = 13 := by
+  apply certifiedRank _ {0,3,7,12,15,37,40,52,76,79,83,88,91} _
+  all_goals decide +kernel
+
+#print axioms detect_2_0
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem detect_2_2 : addRothNumber ([0, 3, 7, 12, 15, 39, 42, 46, 51, 54, 76, 79, 83, 88, 91] : List ℕ).toFinset = 15 := by
+  apply certifiedRank _ {0,3,7,12,15,39,42,46,51,54,76,79,83,88,91} _
+  all_goals decide +kernel
+
+#print axioms detect_2_2
+
 #print axioms A_free
 #print axioms roth_23
 #print axioms B_capacity
