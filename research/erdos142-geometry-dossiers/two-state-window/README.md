@@ -46,3 +46,5 @@ Compile check.cpp with a C++17 compiler supporting 128-bit integers. Run the exe
 The four local lemmas compile with Lean 4.33.1 and Mathlib. Their reported axioms are propext, Classical.choice and Quot.sound.
 
 An adjustment of the displacement depending on the second state subsequently improves the certified integer exponent to **2.08585534** and separates it from both earlier two-state choices. [Displacement proof and rate comparisons](Displacement.md)
+
+The optimization over measurable displacement policies admits one stationary selector and one starting state attaining its exponential volume rate. [Policy approximation and two-step alignment](Policies.md)
