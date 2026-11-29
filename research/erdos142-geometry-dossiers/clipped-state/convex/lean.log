@@ -1,0 +1,4 @@
+'MovingState.midpoint_disp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingState.target_all_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingState.upward_roles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingState.differing_charts' depends on axioms: [propext, Classical.choice, Quot.sound]

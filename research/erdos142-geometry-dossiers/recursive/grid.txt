@@ -1,0 +1,4 @@
+grid 24 dimension 1 points, target triples, midpoints, downward carries (11, 91, 61, 0)
+grid 24 dimension 2 points, target triples, midpoints, downward carries (116, 2433, 3028, 108)
+grid 20 dimension 3 points, target triples, midpoints, downward carries (867, 68022, 80269, 6208)
+grid 12 dimension 4 points, target triples, midpoints, downward carries (693, 8688, 21215, 872)

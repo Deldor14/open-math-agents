@@ -1,0 +1,14 @@
+q 1 forbidden unordered cell triples 3 legal lower masks 5 undominated pairs 3
+length 1 undominated outputs 2 maximum word mass 3/8
+length 2 undominated outputs 2 maximum word mass 3/16
+length 3 undominated outputs 2 maximum word mass 3/32
+length 4 undominated outputs 2 maximum word mass 3/64
+length 5 undominated outputs 2 maximum word mass 3/128
+length 6 undominated outputs 2 maximum word mass 3/256
+q 2 forbidden unordered cell triples 30 legal lower masks 712 undominated pairs 24
+length 1 undominated outputs 11 maximum word mass 27/64
+length 2 undominated outputs 12 maximum word mass 117/512
+length 3 undominated outputs 20 maximum word mass 507/4096
+length 4 undominated outputs 34 maximum word mass 273/4096
+length 5 undominated outputs 34 maximum word mass 9399/262144
+length 6 undominated outputs 34 maximum word mass 40443/2097152

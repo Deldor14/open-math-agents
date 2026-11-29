@@ -1,0 +1,3 @@
+old target 5/6 3/16 209/256 9/32 plane 40 empty coarse bins 5480 weighted cells 160 sizes [128, 256, 256] relative marker mass 10/39077569 2.5590128188373234e-07
+refined target 5/6 97/512 1673/2048 579/2048 plane 40 empty coarse bins 5394 weighted cells 14848 sizes [512, 2048, 2048] relative marker mass 232/5109198809 4.540829368223553e-08
+refined target 5/8 15/32 1251/2048 97/2048 plane 98 empty coarse bins 26129 weighted cells 1108 sizes [256, 2048, 2048] relative marker mass 277/40873590472 6.77699210666985e-09

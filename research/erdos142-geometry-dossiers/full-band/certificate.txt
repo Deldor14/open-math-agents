@@ -1,0 +1,6 @@
+old terminal voxels 493118 coarse cell (20, 19, 36) half (0, 0, 0) doubled target (40, 38, 72)
+eight integer intersections empty; tent mean 789391019/3751446624 alpha 5/6 3/16 209/256 9/32 marker mass 3/5370780187589869568
+refined terminal voxels 15585542 coarse cell (20, 19, 36) half (0, 0, 0) doubled target (40, 38, 72)
+eight integer intersections empty; tent mean 206786528089/980966171328 alpha 5/6 97/512 1673/2048 579/2048 marker mass 3/5485960448354287616
+refined terminal voxels 15585542 coarse cell (49, 206, 127) half (0, 0, 0) doubled target (98, 156, 254)
+eight integer intersections empty; tent mean 206786528089/980966171328 alpha 5/8 15/32 1251/2048 97/2048 marker mass 3/5485960448354287616

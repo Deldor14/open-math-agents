@@ -1,0 +1,4 @@
+'StateRecursion.low_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateRecursion.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateRecursion.preserve_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateRecursion.state_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

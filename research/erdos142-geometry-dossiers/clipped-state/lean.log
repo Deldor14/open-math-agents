@@ -1,0 +1,4 @@
+'Clipped.upward_roles_at_equal_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clipped.low_center_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clipped.high_endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clipped.clipped_update' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'RecursiveLift.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecursiveLift.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecursiveLift.real_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecursiveLift.rational_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

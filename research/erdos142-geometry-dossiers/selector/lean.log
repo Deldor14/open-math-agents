@@ -1,0 +1,4 @@
+'Selector.lower_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.mixed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.reset_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.grid_offset' depends on axioms: [propext, Classical.choice, Quot.sound]

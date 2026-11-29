@@ -1,0 +1,1 @@
+continuous slope range [-2,5], disjoint interiors 384 max grid 98304 upper bound 58006 / 100000

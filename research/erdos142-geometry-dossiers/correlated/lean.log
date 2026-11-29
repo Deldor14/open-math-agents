@@ -1,0 +1,3 @@
+'Correlated.first_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.three_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.inner_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
