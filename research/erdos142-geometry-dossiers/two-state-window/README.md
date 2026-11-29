@@ -44,3 +44,5 @@ Positivity of f and the constant seed therefore give uniform volume at least a p
 Compile check.cpp with a C++17 compiler supporting 128-bit integers. Run the executable and run `python3 constants.py`. The latter separately checks 128 physical endpoint equalities and the rational logarithm comparison. The 64-bit integer prefixes are bounded by 2n·10¹⁰ and the weighted integral numerators by 8WnDK·10¹⁰ in the notation of the checker, within signed 128-bit range. The final ratios use long division. Four local lemmas in TwoState.lean check the two memory cancellations, the contraction and the reflected state range. The geometric induction, interpolation argument and interval deduction are written proofs.
 
 The four local lemmas compile with Lean 4.33.1 and Mathlib. Their reported axioms are propext, Classical.choice and Quot.sound.
+
+An adjustment of the displacement depending on the second state subsequently improves the certified integer exponent to **2.08585534** and separates it from both earlier two-state choices. [Displacement proof and rate comparisons](Displacement.md)

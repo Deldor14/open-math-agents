@@ -10,7 +10,7 @@
 
 using I = std::int64_t;
 using Wide = __int128_t;
-constexpr I n=37696, m=64, D=24000, W=16170, G=-4068, E=-21, K=2*n;
+constexpr I n=37696, m=64, D=24000, W=16170, G=-4068, K=2*n;
 constexpr I scale=10000000000LL;
 constexpr I unit=1000000000000LL;
 constexpr std::size_t size=(n+1)*(m+1);
@@ -19,9 +19,17 @@ void require(bool valid) {
     if (!valid) throw std::runtime_error("certificate comparison failed");
 }
 std::size_t index(I i,I j) { return (m+1)*i+j; }
-std::array<I,4> ends(I i,I j) {
+struct Feedback { I E; bool taper; I t_bound; };
+std::array<I,4> ends(I i,I j,Feedback policy) {
     I z=i-3*n/8, nt=-5*n/4+2*n*j/m;
-    I v=(4*z<=n ? G*z : std::min<I>(0,(G+2*W)*z-W*n/2))+E*nt;
+    I v=(4*z<=n ? G*z : std::min<I>(0,(G+2*W)*z-W*n/2))+policy.E*nt;
+    if(policy.taper) {
+        constexpr I start=3*n/8+2695*(n/9424), width=n/16;
+        require((policy.E*nt)%width==0);
+        v-=(policy.E*nt/width)*std::clamp<I>(i-start,0,width);
+    }
+    I shift=v-G*z-policy.E*nt;
+    require(shift>=0 && shift <= 2*W*std::max<I>(0,z-n/4) && shift<W*n/2);
     I a=3*D*n/8-W*n/3+v, b=a+2*W*(n/2+std::min<I>(0,z));
     I d=3*D*n/8+2*W*n/3-2*v, c=d-4*W*std::clamp<I>(z,0,n/4);
     require(0<=a && a<=b && b<n*D && 0<=c && c<=d && d<n*D);
@@ -62,9 +70,9 @@ I lower_ratio(Wide num,Wide den) {
     return ans;
 }
 I ceil_ratio(Wide num,Wide den) { return I((num+den-1)/den); }
-int main() {
+std::array<I,2> certify(Feedback policy) {
     static_assert(n%9424==0 && n%8==0 && n%m==0 && (n/8)*m%(2*n)==0);
-    static_assert(W*800==539*D && G*2000==-339*D && E*8000==-7*D);
+    static_assert(W*800==539*D && G*2000==-339*D);
     std::vector<double> v(size,1), p(size), next(size);
     for(int it=0;it<14;++it) {
         prefix_sums(v,p);
@@ -72,7 +80,7 @@ int main() {
         for(I i=0;i<=n;++i) {
             auto tl=target(i,1), th=target(i,-2);
             for(I j=0;j<=m;++j) {
-                auto e=ends(i,j);
+                auto e=ends(i,j,policy);
                 double val=2*integrate<double>(e[0],e[1],tl,v,p)+integrate<double>(e[2],e[3],th,v,p);
                 next[index(i,j)]=val;
                 peak=std::max(peak,val);
@@ -86,16 +94,18 @@ int main() {
         require(0<f[k] && f[k]<=scale);
     }
     prefix_sums(f,pre);
-    I js=0,jt=0,lo=unit,minimum=*std::min_element(f.begin(),f.end());
+    I js=0,jt=0,lo=unit,hi=0,minimum=*std::min_element(f.begin(),f.end());
     Wide den=Wide(8)*W*n*D*K;
     for(I i=0;i<=n;++i) {
         auto tl=target(i,1), th=target(i,-2);
         if(i<n) {
-            auto a=ends(i,0), b=ends(i+1,0);
+            for(I j:{I(0),m}) {
+            auto a=ends(i,j,policy), b=ends(i+1,j,policy);
             std::array<I,4> t{};
             for(int k=0;k<4;++k) t[k]=b[k]-a[k];
             require(2*(t[0]*t[0]+t[1]*t[1])+t[2]*t[2]+t[3]*t[3] <= 32*W*D);
             require(std::abs(t[0])+std::abs(t[1])+std::abs(t[2])+std::abs(t[3]) <= 20*W);
+            }
             for(I h:{1,-2}) {
                 auto u=target(i,h),v1=target(i+1,h);
                 require(u.j==v1.j || u.r==0 || v1.r==0 || u.r==K || v1.r==K);
@@ -105,17 +115,28 @@ int main() {
             auto k=index(i,j);
             if(i<n) js=std::max<I>(js,std::abs(f[index(i+1,j)]-f[k]));
             if(j<m) jt=std::max<I>(jt,std::abs(f[index(i,j+1)]-f[k]));
-            auto e=ends(i,j);
+            auto e=ends(i,j,policy);
             Wide val=2*integrate<Wide>(e[0],e[1],tl,f,pre)+integrate<Wide>(e[2],e[3],th,f,pre);
-            lo=std::min(lo,lower_ratio(val,den*f[k]));
+            I ratio=lower_ratio(val,den*f[k]);
+            lo=std::min(lo,ratio);
+            hi=std::max(hi,ratio+1);
         }
     }
-    static_assert(3*E*E*1000000LL <= 4*W*D);
+    require(3*policy.E*policy.E*1000000LL <= policy.t_bound*W*D);
     I err_s=ceil_ratio(Wide(unit)*(8*n*js+10*m*jt),Wide(8)*n*n*minimum);
-    I err_t=ceil_ratio(Wide(unit)*2*n*js,Wide(1000000)*m*m*minimum);
+    I err_t=ceil_ratio(Wide(unit)*policy.t_bound*n*js,Wide(2000000)*m*m*minimum);
     I lower=lo-err_s-err_t;
     std::cout<<size<<" nodes, min entry "<<minimum<<", jumps "<<js<<" "<<jt
              <<", nodal rate "<<lo<<", allowances "<<err_s<<" "<<err_t
-             <<", continuous lower per trillion "<<lower<<"\n";
-    require(lower>=580509496000LL);
+             <<", continuous lower per trillion "<<lower<<", upper "<<hi+err_s+err_t<<std::endl;
+    return {lower,hi+err_s+err_t};
+}
+int main() {
+    static_assert(21*8000==7*D && 36*2000==3*D);
+    auto first=certify({-21,false,4});
+    require(first[0]>=580509496000LL);
+    auto same_windows=certify({-36,false,11});
+    auto memory_shift=certify({-36,true,11});
+    require(memory_shift[0]>same_windows[1] && memory_shift[0]>first[1]);
+    require(memory_shift[0]>=580509532000LL);
 }

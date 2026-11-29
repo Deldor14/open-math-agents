@@ -22,3 +22,16 @@ q=(1-r)/(1+r)
 upper=16*(sum(q**(2*i+1)/(2*i+1) for i in range(20))+q**41/(41*(1-q*q)))
 assert upper<F('2.08585545')**2
 print(count,'physical endpoint equalities; strict logarithm comparison 2.08585545.')
+
+e2=-F(3,2000)
+assert abs(g)+4*abs(e2) <= F(1,4)
+for s in [-F(3,8),0,F(1,4),k,k+F(1,16),F(5,8)]:
+    for t in [-F(5,4),F(3,4)]:
+        blend=max(0,min(1,16*(s-k)))
+        p=max(0,min(s-F(1,4),-g*s/(2*w))) - e2*t*blend/(2*w)
+        assert 0<=p<=max(0,s-F(1,4)) and p<F(1,4)
+r=F(580509532000,10**12)
+q=(1-r)/(1+r)
+upper=16*(sum(q**(2*i+1)/(2*i+1) for i in range(20))+q**41/(41*(1-q*q)))
+assert upper<F('2.08585534')**2
+print('Memory-dependent displacement and strict logarithm comparison 2.08585534.')
