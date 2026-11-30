@@ -33,3 +33,7 @@ Here is a proof valid without regularity of the finite label. Let f be the direc
 The geometric and measure arguments are written proofs. The accompanying Lean file checks the local witness identity and interval inequalities. The Python checker enumerates perforations on a lattice and separately checks the terminal-loss equality with rational endpoints.
 
 Lean 4.33.1 with project Mathlib compiles all four statements. The witness identity uses propext; the three ordered real inequalities also use Classical.choice and Quot.sound. The independent exact checker covers 1,280 hole patterns, 25,125 witness searches and 961 terminal strips. [The weighted comparison](Weighted.md) rules out improving the existing certified upper rate by arbitrary reflected deletions, and also by the indicated class of mixed deletions, at the frozen real coefficients.
+
+The [mixed-hole theorem](Mixed.md) extends that rate ceiling to arbitrary measurable deletions in both branches above s=1/4, with the low-state direct anchor intact.
+
+[Recovery from partial low-state data](Anchors.md) gives two further versions with low-state holes: meagre or null complements in the open low direct domain, or an intact union of two prescribed rational-coordinate families of measure zero. The cancellation assertions are pointwise in the state and the exponent bound still assumes the frozen real coefficients.

@@ -24,3 +24,28 @@ theorem free_suffix (p h x z q : ℝ) (hh : h < p/2) (hx : p+1/2-2*h < x)
 #print axioms right_probe
 #print axioms free_suffix
 end PerforatedWindows
+
+namespace PerforatedWindows
+theorem mixed_witness (p l x q : ℝ) (hp : 0 ≤ p) (hx : p < x)
+    (hxl : x ≤ l) (hl : l ≤ 1/8)
+    (hmin : (1/4+p+x)/2 < q) (hmax : q < 1/4) :
+    l < q ∧ p < q ∧ q < p+1/4 ∧ p+1/4 < 2*q-x ∧ 2*q-x < 1/2 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+theorem mixed_margin (a p : ℝ) (hp : p ≤ a) (ha : a ≤ 1/8) :
+    (53/200)*(1/8-a) ≤ (27/100)*(1/8-(p+a)/2) := by linarith
+
+#print axioms mixed_witness
+#print axioms mixed_margin
+end PerforatedWindows
+
+namespace PerforatedWindows
+theorem anchor_partner (s t y : ℝ) (hs : -(3/8) ≤ s) (hS : s ≤ 5/8)
+    (ht : -(5/4) ≤ t) (hT : t ≤ 3/4) (hy : 0 < y)
+    (hyS : s-1/2 < y) (hY : y < 1/2) (hYs : y < 1/2+s) :
+    -(3/8) < -s/2 ∧ -s/2 < 1/4 ∧ -(5/4) < -t/2 ∧ -t/2 < 3/4 ∧
+    0 < (1/2-y)/2 ∧ (1/2-y)/2 < 1/2 ∧ (1/2-y)/2 < 1/2-s/2 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+#print axioms anchor_partner
+end PerforatedWindows

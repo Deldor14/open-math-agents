@@ -38,4 +38,4 @@ Compare with the complete operator at the same p. A deleted direct row q with p<
 ```
 47d/1000 + 98r/1000.
 ```
-This estimate concerns the normalized certificate f. The unresolved mixed case is p<s−1/2 with substantial deletions and altered direct successors below 1/2.
+This estimate concerns the normalized certificate f. The [full mixed-hole comparison](Mixed.md) now covers p<s−1/2 with substantial deletions and altered direct successors below 1/2.

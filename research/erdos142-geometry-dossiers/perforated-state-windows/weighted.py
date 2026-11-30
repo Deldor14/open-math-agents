@@ -34,6 +34,20 @@ def verify(v):
     assert 2*w/3 + g*Q(5,8) + e*Q(3,4) >= Q(5,16)
     for q, limit in [(Q(1,8), Q(1,4)), (Q(3,16), Q(3,32)), (Q(1,4), Q(-1,16))]:
         assert w*(Q(2,3)-4*q)-g+Q(5,2)*e >= limit
+    def first_direct(y, s, t):
+        return 2*w*(y-Q(1,6)) + g*s + e*t
+    umin = first_direct(Q(1,8), Q(5,8), Q(3,4))
+    umax = first_direct(Q(1,4), Q(1,2), Q(-5,4))
+    mixed_min = min(pair_bounds[i][0] for i in range(n)
+                    if Q(i+1-384,n) >= umin and Q(i-384,n) <= umax)
+    assert mixed_min >= Q(128,100)*unit
+    print('mixed witness interval paired floor numerator', mixed_min)
+    for y, floor in [(Q(0),Q(16,100)), (Q(1,16),Q(27,100)), (Q(1,4),Q(67,100))]:
+        u = first_direct(y,Q(5,8),Q(3,4))
+        start = int((u+Q(3,8))*n)
+        assert min(lows[start:]) >= floor*unit
+    assert Q(3,1000)*Q(1,24) == Q(1,8)/1000
+    assert (Q(32,100)+Q(21,100))/2 == Q(53,200) < Q(27,100)
     for l,p in [(Q(0),Q(0)), (Q(1,8),Q(0)), (Q(1,8),Q(1,8))]:
         cost=Q(4,5)*(Q(3,16)-(p+l)/2)+Q(11,320)
         gain=Q(201,200)*(l-p)+p/1000
