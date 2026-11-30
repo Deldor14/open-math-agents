@@ -37,3 +37,5 @@ Lean 4.33.1 with project Mathlib compiles all four statements. The witness ident
 The [mixed-hole theorem](Mixed.md) extends that rate ceiling to arbitrary measurable deletions in both branches above s=1/4, with the low-state direct anchor intact.
 
 [Recovery from partial low-state data](Anchors.md) gives two further versions with low-state holes: meagre or null complements in the open low direct domain, or an intact union of two prescribed rational-coordinate families of measure zero. The cancellation assertions are pointwise in the state and the exponent bound still assumes the frozen real coefficients.
+
+[Linear stability](Stability.md) bounds the excess in the rate by 5120ε when the missing low direct volume per label is at most ε≤2⁻⁵². [A finite-depth gain](FiniteGain.md) gives a complementary positive example: the same fixed root, with holes only at the first level and the same three subsequent calibrated levels, gains at least 351h/59498700800 in primary volume before the common terminal factor. A gain in the asymptotic rate remains open.
