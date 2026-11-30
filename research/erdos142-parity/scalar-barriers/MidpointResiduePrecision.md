@@ -1,0 +1,18 @@
+# Exactly which moduli suffice for the folded midpoint histogram?
+
+On a normalized integer host of diameter ℓ count pairs at each positive distance, its cardinality, and ordered triples by |x+y−2z|. Reduce counts modulo the same integer M≥2.
+
+* For every M except 2 and 4 these measurements determine the host up to reflection. For triples one only needs bins at depths 1 through floor((ℓ−2)/2) from the largest absolute label 2ℓ.
+* For M=2 and M=4 even the full folded histogram together with *exact* distance counts and exact size need not decide 3-freeness. The worst uncertainty in 3-free capacity has order r₃(ℓ+1) for sufficiently large diameters, even with the exact count of zero-defect triples supplied.
+
+Thus a trit at each measured count is sufficient. For power-of-two counters three bits suffice and two are insufficient, despite two bits distinguishing more values than one trit. [Direct exhaustive checks](verify_midpoint_precision.py).
+
+**Upper bound.** Write P,U for competing site polynomials, with constant and leading coefficients one. In the formal series ring over ℤ/M, put Q=P*, V=U*, so the common norm is D=PQ=UV. For distinct hosts up to reflection, let a,b be the first indices where P differs from U,V respectively. Both leading differences are ±1, even over a composite modulus. The first nonzero coefficient of P+Q−U−V is at a+b with coefficient ±1, by the norm identity P(P+Q−U−V)=(P−U)(P−V). In particular a+b≤floor((ℓ−2)/2). To see the last assertion, the radial difference is reciprocal. If only the single middle coefficient could survive for even ℓ, it would vanish since the total radial sum is twice the difference of the two host sizes. If only the middle pair could survive for odd ℓ, either coefficient would vanish since the sum on one half of the radial polynomial equals the host size. Both sizes agree modulo M.
+
+Write Φ(X)=X(z)²/X(z²). The folded polynomial W=P²Q(z²)+Q²P(z²) equals D(z²)(Φ(P)+Φ(Q)). For X=P/U with first nonconstant coefficient ±1 in degree a, Φ(X) has coefficient ±2 there and no nonconstant terms earlier. The same holds for P/V in degree b. Multiplicativity and the norm identity applied to Φ show that the first possible difference of W is at a+b, with coefficient ±4. All leading unit factors have constant one. This coefficient survives precisely when M does not divide 4. The inspected bin is outside the zero-value midpoint and therefore counts the ordinary absolute bin without double counting. The exact-depth witnesses in [ExactFoldedPatterns](ExactFoldedPatterns.md) show the final depth is necessary for all sufficiently large diameters.
+
+**Lower bound.** Write P²−P(z²)=2u and Q²−Q(z²)=2v over the integers, by grouping unordered distinct pairs of sites. Then
+
+    W = D² + D(z²) − 4uv.
+
+The [ring identity and the norm-fiber trace identity are checked in Lean](FoldedResidueIdentity.lean). All noncentral folded bins modulo four are determined by D. The central bin is counted once and can contain extra information. At diameter 36 the hosts {0,2,5,15,17,20,31,33,36} and {0,2,5,16,18,21,31,33,36} are exact-distance twins by reflecting the second summand of {0,2,5}+{0,15,31}. They have zero and two increasing nonconstant three-progressions, so even their central ordered counts agree modulo four. The [central signed strip construction](IntegerHistogramTails.md) supplies equal exact distances and equal exact central counts with a capacity gap Ω(r₃(ℓ+1)) by taking the signed outer depth zero and ℓ large. The upper order follows by interval inclusion. For these indistinguishable hosts reduction modulo two also agrees. This precision result addresses reconstruction; an independent asymptotic for r₃ on the interval is still needed.
