@@ -1,0 +1,4 @@
+stable (13553, 13188) difference 365
+equal mod five first permanent q 367 diameter 1103
+exact difference stabilized first permanent q 367 diameter 1103
+both counts stabilized first permanent q 551 diameter 1471
