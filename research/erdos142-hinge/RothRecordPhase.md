@@ -10,6 +10,10 @@ The following finite bound is verified in Lean, including endpoints at half-inte
 \]
 Consequently the fraction of true records through \(N\) equals \(1-2Q/N+o(1)\), taking the prefix from 1. In particular \(R(\lfloor tN\rfloor)/R(N)\to t\) for every fixed \(t>0\) **if and only if** the single test \(\{n/U(n)\}\ge1/2\) has natural density \(1/2\). The forward and reverse reductions use the earlier equivalence with zero natural density of records. For the error in (1), \(v_N\le R(N)=o(N)\) and \(U(N)\le2N/R(N)=o(N)\). The latter follows by covering the interval by copies of a length attaining the running maximum. [Finite kernel theorems](./RothRecordPhase.lean) · [Earlier regular-variation criterion and covering argument](./RothContactRecords.md)
 
+### Kernel-checked dyadic criterion
+
+The prefix reconstruction now has an end-to-end Lean limit proof. Writing \(Q_N\) for the upper-half test on \((1,N]\), it gives \((2Q_N+|C\cap[1,N]|-N)/N\to0\). Lean also proves that \(Q_N/N\to1/2\) is equivalent to the ratio of successive densities \(R(2^{j+1})/2^{j+1}\) and \(R(2^j)/2^j\) tending to one. The proof uses the earlier kernel theorem connecting zero record density to these dyadic samples. [New limit proofs](./RothPhaseDyadicCriterion.lean) · [Earlier dyadic equivalence](./RothContactDyadic.lean)
+
 ## A finite bound for every phase interval
 
 For \(0\le c\le1\) set
