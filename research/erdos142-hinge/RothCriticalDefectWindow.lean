@@ -19,7 +19,7 @@ private theorem effective {a H : ℝ} {s : ℕ} (near : Near a s)
     _ = _ := by rw [←eq]; ring
 
 /-- The first increase after a near-record retains the integer parity bonus. -/
-theorem first_jump {a H : ℝ} {s : ℕ} (hs : 2 ≤ s) (ha : 0 ≤ a ∧ a ≤ 2/3)
+theorem first_jump_unit {a H : ℝ} {s : ℕ} (hs : 2 ≤ s) (ha : 0 ≤ a ∧ a ≤ 1)
     (near : Near a s) (eq : H*(rothNumberNat s:ℝ)^2=s*(rothNumberNat s+a)) (hp : 0 < H) :
     ∃ t, s < t ∧ rothNumberNat (t-1)=rothNumberNat s ∧ rothNumberNat s < rothNumberNat t ∧
       2*(t:ℝ)+(2+((rothNumberNat s%2:ℕ):ℝ)-3*a)*H ≤ 3*s+4 := by
@@ -80,6 +80,12 @@ theorem first_jump {a H : ℝ} {s : ℕ} (hs : 2 ≤ s) (ha : 0 ≤ a ∧ a ≤ 
   change 2*(t:ℝ)+(2+((r%2:ℕ):ℝ)-3*a)*H ≤ 3*s+4
   nlinarith only [tN,en,hi.2,lo.2,Hr,congrArg (fun z : ℝ => z*H) eu,
     congrArg (fun z : ℝ => z*H) ep]
+
+theorem first_jump {a H : ℝ} {s : ℕ} (hs : 2 ≤ s) (ha : 0 ≤ a ∧ a ≤ 2/3)
+    (near : Near a s) (eq : H*(rothNumberNat s:ℝ)^2=s*(rothNumberNat s+a)) (hp : 0 < H) :
+    ∃ t, s < t ∧ rothNumberNat (t-1)=rothNumberNat s ∧ rothNumberNat s < rothNumberNat t ∧
+      2*(t:ℝ)+(2+((rothNumberNat s%2:ℕ):ℝ)-3*a)*H ≤ 3*s+4 :=
+  first_jump_unit hs ⟨ha.1,by linarith only [ha.2]⟩ near eq hp
 
 /-- At every counted site each maximum set contains every admissible defect. -/
 theorem jump_run {a : ℝ} {t j r : ℕ} (ha : 0 ≤ a ∧ a ≤ 1) (ht : 1 < t)
