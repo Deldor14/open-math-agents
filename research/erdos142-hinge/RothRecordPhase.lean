@@ -22,14 +22,14 @@ private theorem density (n : ℕ) : (n:ℝ)/rothNumberNat n ≤ height n := by
   | zero => simp [height]
   | succ n => exact le_max_right _ _
 
-private theorem height_pos {n : ℕ} (hn : 0 < n) : 0 < height n :=
+theorem height_pos {n : ℕ} (hn : 0 < n) : 0 < height n :=
   (div_pos (by exact_mod_cast hn) (rank_pos hn)).trans_le (density n)
 
-private theorem coord_hit {n : ℕ} (h : Contact n) : coord n=rothNumberNat n := by
+theorem coord_hit {n : ℕ} (h : Contact n) : coord n=rothNumberNat n := by
   unfold coord
   rw [h.2]; field_simp [show (n:ℝ)≠0 by exact_mod_cast h.1.ne', (rank_pos h.1).ne']
 
-private theorem height_same {n : ℕ} (h : ¬Contact (n+1)) : height (n+1)=height n := by
+theorem height_same {n : ℕ} (h : ¬Contact (n+1)) : height (n+1)=height n := by
   rw [height,max_eq_left]
   by_contra! jump
   exact h ⟨by omega,max_eq_right jump.le⟩
@@ -199,7 +199,7 @@ theorem window {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M B : ℕ} (hm : 0 < M) (mb
 noncomputable def nonrecords (M B : ℕ) : ℕ := by
   classical exact ((Ioc M B).filter (fun n => ¬Contact n)).card
 
-private theorem mono_coord {M B : ℕ} (hm : 0 < M) (mb : M ≤ B) : coord M ≤ coord B := by
+theorem mono_coord {M B : ℕ} (hm : 0 < M) (mb : M ≤ B) : coord M ≤ coord B := by
   induction B,mb using Nat.le_induction with
   | base => exact le_rfl
   | succ b le ih => exact ih.trans (sub_nonneg.mp (step (hm.trans_le le)).1)
