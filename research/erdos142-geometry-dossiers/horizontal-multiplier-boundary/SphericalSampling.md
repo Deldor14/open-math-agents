@@ -1,0 +1,19 @@
+# Uniform projected samples through a vanishing slope
+
+In the two-dimensional rectangle theorem of [RectangleDensity](RectangleDensity.md), the allowed fractions of bad states can be raised to **7.9% on centered small rectangles and 16% on the high rectangles**. The measures on collapsed axes and at the origin are the same as there. The primary growth ceiling remains 0.580211941. This result uses a different distribution for finding positive-measure good prefixes; the integral operator in the volume certificate stays the same.
+
+## Uniform marginals with two free coordinates
+
+Let U be uniform on the unit sphere in three dimensions. Every projection onto a unit vector is uniform on [−1,1], since spherical area in cylindrical height and longitude coordinates is the product of their differentials. Any two nonparallel projections have a joint density with respect to planar area: projection onto their span has two smooth inverse sheets on the open unit disk and the boundary circle has spherical measure zero. Subsequent invertible linear changes preserve absolute continuity.
+
+For a small target draw take the three projections on coplanar unit vectors at 120 degrees, multiplying each by r/b_max. Their sum vanishes. For an ordinary draw use unit endpoint vectors at angles ±θ from one axis with cos θ=999/1000. Their midpoint is the projection onto that axis multiplied by cos θ. All three raw variables are uniform on their own centered intervals and the two free variables have a joint density. Use the same endpoint radius r/b_max, so every realized linear child is small. If the preceding slope is zero the first coordinate is exactly the required atom. At a last transition into H, translate and scale the ordinary construction so that both endpoints are uniform on H/b. The midpoint is uniform on its concentric subinterval of relative length cos θ. Use independent spheres at different levels. Thus a single role's two state coordinates have a product of the stipulated uniform measures including collapsed coordinates. The last high midpoint costs at most 1/cos θ times the high-rectangle fraction.
+
+## Directed estimate for the surviving probability
+
+For a fixed finite prefix length use the earlier known slopes and linearity sets, as in RectangleDensity.md. Write S_j for the probability of valid draws through step j **and good children** at step j. With S₀=1, suppose the initial state is good. Conditional on prior success, the three raw exclusion lengths are at most B each. Let W be the common full endpoint length, either 2r/b_max or |H|/b. The chance of raw survival at the next draw is at least R=1−(2+1/cos θ)B/W. This also covers a target draw. For prospective child states, defined by the linear formula on all samples, let P bound the unconditional probability that some role is bad. For a small transition take P=3κ_small. For the last high transition take P=(2+1/cos θ)κ_high. This state event at step j uses the spheres j and j−1, independently of the successes through j−2. Raw failures and state failures need not be independent. Subtracting their respective charges gives
+
+    S_j ≥ R S_{j−1} − P S_{j−2}.
+
+Use S_{−1}=1 for the first step. For small steps q=51/100 satisfies q(R−q)>P, so every successive survival ratio is at least q. At the final high step qR>P suffices for positive survival. The two exact margins exceed 506 and 20157 millionths, respectively. All histories selected this way have positive measure in the original free physical parameters by absolute continuity and the triangular affine coordinate changes. The same induction on known slopes and same four volume comparisons as in GenericPrefixes now apply.
+
+Run `python3 -B spherical_prefix.py`. The rational verifier checks the support ranges and the two survival margins. Equality of marginal laws retains its force for arbitrarily small nonzero slopes because the rectangle tests are taken at the actual projected radii.
