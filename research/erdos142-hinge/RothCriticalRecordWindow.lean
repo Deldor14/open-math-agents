@@ -88,11 +88,52 @@ theorem jump_run {t j r : ℕ} (ht : 1 < t) (prev : rothNumberNat (t-1)=r)
   rw [Nat.mul_add,Nat.mul_one] at a
   omega
 
-private theorem full {a b : ℕ} (excl : ∀ i ∈ Ioc a b, ¬Near 0 i) :
-    certified 0 a b=b-a := by
+private theorem full {a b : ℕ} {z : ℝ} (excl : ∀ i ∈ Ioc a b, ¬Near z i) :
+    certified z a b=b-a := by
   classical
   unfold certified
   rw [filter_eq_self.mpr excl, Nat.card_Ioc]
+
+/-- Count the initial segment before the first near-site and a later
+disjoint run certified by that site. -/
+theorem first_then_run {a : ℝ} {M k B : ℕ} (short : M+k ≤ B)
+    (witness : ∀ s, M < s → s ≤ M+k → Near a s → ∀ h j : ℕ, s=M+h+1 → j+h=k →
+      ∃ t, s < t ∧ t-1+j ≤ B ∧ ∀ n ∈ Ioc (t-1) (t-1+j), ¬Near a n) :
+    k ≤ certified a M B := by
+  classical
+  let S := (Ioc M (M+k)).filter (Near a)
+  by_cases ne : S.Nonempty
+  · let s := S.min' ne
+    obtain ⟨win,near⟩ := mem_filter.mp (show s ∈ S from min'_mem S ne)
+    obtain ⟨ms,sk⟩ := mem_Ioc.mp win
+    let h := s-M-1
+    let j := k-h
+    have sh : s=M+h+1 := by dsimp [h]; omega
+    have hk : h < k := by omega
+    have jk : j+h=k := Nat.sub_add_cancel hk.le
+    obtain ⟨t,st,end_le,run⟩ := witness s ms sk near h j sh jk
+    have early : certified a M (s-1)=h := by
+      apply (full ?_).trans (by dsimp [h]; omega)
+      intro i hi test
+      obtain ⟨left,right⟩ := mem_Ioc.mp hi
+      have mem : i ∈ S := mem_filter.mpr ⟨mem_Ioc.mpr ⟨left,by omega⟩,test⟩
+      have := min'_le S i mem
+      change s ≤ i at this
+      omega
+    have late : certified a (t-1) (t-1+j)=j := by
+      rw [full run]; omega
+    change k ≤ certified a M B
+    rw [Erdos142ContactEndpoint.certified_split a (show M ≤ s-1 by omega) (by omega : s-1 ≤ B),
+        Erdos142ContactEndpoint.certified_split a (show s-1 ≤ t-1 by omega) (by omega : t-1 ≤ B),
+        Erdos142ContactEndpoint.certified_split a (show t-1 ≤ t-1+j by omega) end_le,
+        early,late]
+    omega
+  · have all : certified a M (M+k)=k := by
+      rw [full (fun i hi test => ne ⟨i,mem_filter.mpr ⟨hi,test⟩⟩)]
+      omega
+    change k ≤ certified a M B
+    rw [Erdos142ContactEndpoint.certified_split a (by omega : M ≤ M+k) short,all]
+    omega
 
 /-- Count k nonrecords even after trimming d sites from the three-halves window. -/
 theorem critical {M k d : ℕ} (hm : 3 ≤ M) (budget : (3*k+2*d+4)*rothNumberNat M ≤ 2*M) :
@@ -108,60 +149,31 @@ theorem critical {M k d : ℕ} (hm : 3 ≤ M) (budget : (3*k+2*d+4)*rothNumberNa
       intro x hx; simp at hx; omega
     have lower := Nat.mul_le_mul_left (3*k+2*d+4) two
     dsimp [B]; omega
-  let S := (Ioc M (M+k)).filter (Near 0)
-  by_cases ne : S.Nonempty
-  · let s := S.min' ne
-    obtain ⟨win,near⟩ := mem_filter.mp (show s ∈ S from min'_mem S ne)
-    obtain ⟨ms,sk⟩ := mem_Ioc.mp win
-    let h := s-M-1
-    let j := k-h
-    have sh : s=M+h+1 := by dsimp [h]; omega
-    have hk : h < k := by omega
-    have jk : j+h=k := Nat.sub_add_cancel hk.le
-    let r := rothNumberNat s
-    have hr : 0 < r := rank_pos (by omega : 0 < s)
-    have cmp := slope near (i:=M) (by omega) ms.le
-    have sr : (3*k+2*d+4)*r ≤ 2*s := by
-      apply Nat.le_of_mul_le_mul_right _ rpos
-      calc
-        (3*k+2*d+4)*r*rothNumberNat M = ((3*k+2*d+4)*rothNumberNat M)*r := by ring
-        _ ≤ 2*M*r := Nat.mul_le_mul_right r budget
-        _ = 2*(M*rothNumberNat s) := by dsimp [r]; ring
-        _ ≤ 2*(s*rothNumberNat M) := Nat.mul_le_mul_left 2 cmp
-        _ = 2*s*rothNumberNat M := by ring
-    obtain ⟨t,st,prev,jump,bound⟩ := rank_jump (by omega : 0 < s) near
-    change 2*t*r+(2+r%2)*s ≤ (3*s+4)*r at bound
-    have deadline : 2*t+3*k+2*d+4 ≤ 3*s+4 := by
-      apply Nat.le_of_mul_le_mul_right _ hr
-      have extra : 2*s ≤ (2+r%2)*s := Nat.mul_le_mul_right s (by omega)
-      nlinarith only [sr,bound,extra]
-    have end_le : t-1+j ≤ B := by dsimp [B]; omega
-    have jr : j*r < t-1 := by
-      have low := Nat.mul_le_mul_right r (show j ≤ k by omega)
-      have save : k*r < s := by nlinarith only [sr,hr,Nat.zero_le (k*r),Nat.zero_le (d*r)]
-      omega
-    have early : certified 0 M (s-1)=h := by
-      apply (full ?_).trans (by dsimp [h]; omega)
-      intro i hi test
-      obtain ⟨left,right⟩ := mem_Ioc.mp hi
-      have mem : i ∈ S := mem_filter.mpr ⟨mem_Ioc.mpr ⟨left,by omega⟩,test⟩
-      have := min'_le S i mem
-      change s ≤ i at this
-      omega
-    have late : certified 0 (t-1) (t-1+j)=j := by
-      rw [full (jump_run (by omega) prev jump jr)]; omega
-    change k ≤ certified 0 M B
-    rw [Erdos142ContactEndpoint.certified_split 0 (show M ≤ s-1 by omega) (by omega : s-1 ≤ B),
-        Erdos142ContactEndpoint.certified_split 0 (show s-1 ≤ t-1 by omega) (by omega : t-1 ≤ B),
-        Erdos142ContactEndpoint.certified_split 0 (show t-1 ≤ t-1+j by omega) end_le,
-        early,late]
+  apply first_then_run short
+  intro s ms sk near h j sh jk
+  let r := rothNumberNat s
+  have hr : 0 < r := rank_pos (by omega : 0 < s)
+  have cmp := slope near (i:=M) (by omega) ms.le
+  have sr : (3*k+2*d+4)*r ≤ 2*s := by
+    apply Nat.le_of_mul_le_mul_right _ rpos
+    calc
+      (3*k+2*d+4)*r*rothNumberNat M = ((3*k+2*d+4)*rothNumberNat M)*r := by ring
+      _ ≤ 2*M*r := Nat.mul_le_mul_right r budget
+      _ = 2*(M*rothNumberNat s) := by dsimp [r]; ring
+      _ ≤ 2*(s*rothNumberNat M) := Nat.mul_le_mul_left 2 cmp
+      _ = 2*s*rothNumberNat M := by ring
+  obtain ⟨t,st,prev,jump,bound⟩ := rank_jump (by omega : 0 < s) near
+  change 2*t*r+(2+r%2)*s ≤ (3*s+4)*r at bound
+  have deadline : 2*t+3*k+2*d+4 ≤ 3*s+4 := by
+    apply Nat.le_of_mul_le_mul_right _ hr
+    have extra : 2*s ≤ (2+r%2)*s := Nat.mul_le_mul_right s (by omega)
+    nlinarith only [sr,bound,extra]
+  have end_le : t-1+j ≤ B := by dsimp [B]; omega
+  have jr : j*r < t-1 := by
+    have low := Nat.mul_le_mul_right r (show j ≤ k by omega)
+    have save : k*r < s := by nlinarith only [sr,hr,Nat.zero_le (k*r),Nat.zero_le (d*r)]
     omega
-  · have all : certified 0 M (M+k)=k := by
-      rw [full (fun i hi test => ne ⟨i,mem_filter.mpr ⟨hi,test⟩⟩)]
-      omega
-    change k ≤ certified 0 M B
-    rw [Erdos142ContactEndpoint.certified_split 0 (by omega : M ≤ M+k) short,all]
-    omega
+  exact ⟨t,st,end_le,jump_run (by omega) prev jump jr⟩
 
 #print axioms slope
 #print axioms rank_jump
