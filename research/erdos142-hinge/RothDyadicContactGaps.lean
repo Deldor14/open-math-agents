@@ -47,10 +47,21 @@ private theorem holes_size (m : ℕ) (xs : List ℕ) (ord : (m::xs).Pairwise (·
 noncomputable def charge (a : ℝ) (M : ℕ) : ℝ :=
   M*(1-a)*(rothNumberNat M:ℝ)/((rothNumberNat M:ℝ)+a)^2-1
 
+private theorem le_last {a x : ℕ} {l : List ℕ} (ord : (a::l).Pairwise (· < ·))
+    (hx : x ∈ a::l) : x ≤ l.getLastD a := by
+  induction l generalizing a x with
+  | nil => simpa using (List.mem_singleton.mp hx).le
+  | cons y ys ih =>
+    rw [show (y::ys).getLastD a=ys.getLastD y by cases ys <;> rfl]
+    obtain ⟨step,rest⟩ := List.pairwise_cons.mp ord
+    rcases List.mem_cons.mp hx with rfl|later
+    · exact (step y (by simp)).le.trans (ih rest (by simp : y ∈ y::ys))
+    · exact ih rest later
+
 /-- Every suffix after the last near-record is certified in full; rank
 increases before it are charged to the other certified sites. -/
-theorem tail_charge {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M B : ℕ} (pos : 0 < M) (mb : M ≤ B) :
-    ∃ g ≤ B-M, g ≤ certified a M B ∧
+theorem tail_charge_endpoint {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M B : ℕ} (pos : 0 < M) (mb : M ≤ B) :
+    ∃ g ≤ B-M, (Near a B → g=0) ∧ g ≤ certified a M B ∧
       (g:ℝ) + charge a M * ((rothNumberNat (B-g):ℝ)-rothNumberNat M) ≤ certified a M B := by
   classical
   let S := (Ioc M B).filter (Near a)
@@ -99,10 +110,23 @@ theorem tail_charge {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M B : ℕ} (pos : 0 < 
   have tally := holes_size M xs ord
   change holes M xs+xs.length+M=b at tally
   have whole : (B-b)+holes M xs=certified a M B := by omega
-  refine ⟨B-b,by omega,by omega,?_⟩
+  have endpoint : Near a B → B-b=0 := by
+    intro goodB
+    by_cases same : B=M
+    · omega
+    have inS : B ∈ S := mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega,le_rfl⟩,goodB⟩
+    have inList : B ∈ xs := by simpa [xs] using inS
+    exact Nat.sub_eq_zero_of_le (le_last ord (List.mem_cons_of_mem _ inList))
+  refine ⟨B-b,by omega,endpoint,by omega,?_⟩
   rw [show B-(B-b)=b by omega,← whole,Nat.cast_add]
   change charge a M * ((rothNumberNat b:ℝ)-rothNumberNat M) ≤ holes M xs at charged
   linarith only [charged]
+
+theorem tail_charge {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M B : ℕ} (pos : 0 < M) (mb : M ≤ B) :
+    ∃ g ≤ B-M, g ≤ certified a M B ∧
+      (g:ℝ) + charge a M * ((rothNumberNat (B-g):ℝ)-rothNumberNat M) ≤ certified a M B := by
+  obtain ⟨g,fg,_,small,paid⟩ := tail_charge_endpoint ha pos mb
+  exact ⟨g,fg,small,paid⟩
 
 private theorem charge_cap {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) {M : ℕ} (hm : 0 < M) :
     charge a M * rothNumberNat M ≤ M := by
