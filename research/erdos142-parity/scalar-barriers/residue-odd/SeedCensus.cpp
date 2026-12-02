@@ -16,7 +16,7 @@ class Automaton {
     std::vector<int> g;
     Word trim=1, initial=0;
     std::uint64_t visited=0, stepCount=0;
-    bool accepted=false; bool needGap=false;
+    bool accepted=false; bool needGap=false; bool allThirteen=false;
     int fixed=0;
     size_t cap=0;
     bool capped=false;
@@ -78,15 +78,27 @@ class Automaton {
         else {
             struct Prefix{Word w;int old;unsigned left,right;};
             std::vector<Prefix> prefixes={{initial,1,1,1}};
-            for(int j=1;j<=19;++j){
+            const int last=allThirteen ? 25 : 19;
+            for(int j=1;j<=last;++j){
                 std::vector<Prefix> next;
                 for(auto p:prefixes){
                     int tail=convolutionTail(p.w),delay=digit(p.w,a-1);
                     for(int x=-1;x<=1;++x) for(int low=0;low<=1;++low){
                         int high=low-delay;
                         if(!bit(high) || (x+tail-low-p.old)%5)continue;
-                        next.push_back({append(p.w,x),low,p.left|(unsigned(low)<<j),
-                                               p.right|(unsigned(high)<<j)});
+                        Prefix v={append(p.w,x),low,p.left|(unsigned(low)<<j),
+                                  p.right|(unsigned(high)<<j)};
+                        if(allThirteen && j%2){
+                            int diff=0;
+                            for(int i=0;i<=j;++i)if((v.left>>i&1)&&(v.right>>(j-i)&1))
+                                diff+=g[a-j/2+i];
+                            if(diff%5)continue;
+                        }
+                        if(allThirteen && j+1>a && j<last){
+                            State tailState={v.w,low,0,a+1,j+1};
+                            if(close(tailState,0)||close(tailState,1))throw std::logic_error("short closure");
+                        }
+                        next.push_back(v);
                     }
                 }
                 prefixes.swap(next);
@@ -95,7 +107,7 @@ class Automaton {
                 int gap=0;
                 for(int i=0;i<20;++i)
                     if(((p.left>>i)&1) && ((p.right>>(19-i))&1))gap+=g[a-9+i];
-                if(gap==0) add({p.w,p.old,0,a+1,20});
+                if(allThirteen || gap==0) add({p.w,p.old,0,a+1,last+1});
             }
         }
         while(!todo.empty() && !accepted) {
@@ -126,17 +138,24 @@ public:
         initial=(3*trim-1)/2+1;
         g.front()=1;g.back()=-1;
     }
-    void census(int id,bool gap) {
-        fixed=5;needGap=gap;
+    std::uint64_t census(int id,bool gap,bool thirteen) {
+        fixed=5;needGap=gap;allThirteen=thirteen;
         int code=id/2;
         for(int i=1;i<a;++i){g[i]=code%3-1;code/=3;g[2*a+1-i]=-g[i];}
         g[a]=id%2;g[a+1]=1-g[a];traverse();
-        if(accepted) std::cout<<"id "<<id<<std::endl; else if(gap) std::cout<<"no closure "<<id<<" states "<<visited<<std::endl;
+        if(thirteen && accepted)throw std::logic_error("unexpected closure");
+        if(accepted) std::cout<<"id "<<id<<std::endl; else if(gap && !thirteen) std::cout<<"no closure "<<id<<" states "<<visited<<std::endl;
+        return visited;
     }
 };
 int main(int argc,char** argv){
     if(argc!=4 && argc!=5) return 1;
     int a=std::stoi(argv[1]);
     if(a<10 || a>16) return 1;
-    for(int id=std::stoi(argv[2]);id<std::stoi(argv[3]);++id) Automaton(a,5).census(id,argc>4);
+    bool thirteen=argc==5 && std::string(argv[4])=="thirteen";
+    if(thirteen && a!=12)return 1;
+    std::uint64_t states=0;
+    for(int id=std::stoi(argv[2]);id<std::stoi(argv[3]);++id)
+        states+=Automaton(a,5).census(id,argc>4,thirteen);
+    if(thirteen)std::cout<<"ternary states "<<states<<std::endl;
 }
