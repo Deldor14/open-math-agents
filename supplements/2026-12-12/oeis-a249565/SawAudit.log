@@ -1,0 +1,7 @@
+OMA guard: ok
+OMA guard: ok
+'TruncatedSquare.SquareBounds.fibonacciCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSquare.SquareBounds.connectiveCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSquare.SquareBounds.renewalExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSquare.SquareBounds.finiteUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSquare.SquareBounds.finiteLower' depends on axioms: [propext, Classical.choice, Quot.sound]

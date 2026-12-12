@@ -1,0 +1,9 @@
+import Guard
+import SawResults
+#oma_guard proof TruncatedSquare.SquareBounds.fibonacciCertificate SquareWalkStatement.exactCount
+#oma_guard proof TruncatedSquare.SquareBounds.connectiveCertificate SquareWalkStatement.boundedRate
+#print axioms TruncatedSquare.SquareBounds.fibonacciCertificate
+#print axioms TruncatedSquare.SquareBounds.connectiveCertificate
+#print axioms TruncatedSquare.SquareBounds.renewalExact
+#print axioms TruncatedSquare.SquareBounds.finiteUpper
+#print axioms TruncatedSquare.SquareBounds.finiteLower
