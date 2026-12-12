@@ -1,0 +1,60 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "oma_statement_blob": "24c8fec733ae32147ed00f6f0d76557ee4ef5d50",
+  "oma_statement_commit": "3e6e5100a5bb7cd660989803f65df8426bdf141d",
+  "dependency_archive_commit": "438982fbec4e1ce2ad118ca760059da65dcf4782",
+  "dependency_order": [
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean",
+    "PrimeNumberTheoremAnd/Sobolev.lean",
+    "PrimeNumberTheoremAnd/Fourier.lean",
+    "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean",
+    "PrimeNumberTheoremAnd/SmoothExistence.lean",
+    "PrimeNumberTheoremAnd/Wiener.lean"
+  ],
+  "dependencies": {
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean": "84ec6dab5e89a4b72c8323883c542549bd06e755df483e220570d2b3ec875c14",
+    "PrimeNumberTheoremAnd/Sobolev.lean": "746d49b7d431821f630dee07afd8584e004b2a953617cbda7ed1d2c31941b4b5",
+    "PrimeNumberTheoremAnd/Fourier.lean": "4046a68f81e624f071d746e0da946f3ac8e4748dc830142e6e66f23e167952ca",
+    "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean": "4163bc015429902b0986e00d819c4f2544463efc6dc1c0dea20654877ed0163e",
+    "PrimeNumberTheoremAnd/SmoothExistence.lean": "448074fd27af5271e0c756f2d22b9e4003df69bd11514dfa889d2e95ca080ead",
+    "PrimeNumberTheoremAnd/Wiener.lean": "edb53c08b5c2a08791bebf745d149e7db6b3a969f71bb89b9a49b36994efe227"
+  },
+  "agent": "codex",
+  "model": "gpt-6.2-astra",
+  "status": "supplement",
+  "replay": "LeanChecker.replayFromImports",
+  "new_modules_replayed": [
+    "BlockCRT",
+    "BlockCount",
+    "WholePeriods",
+    "MissingPrime",
+    "PrimeScale",
+    "ExceptionalCount",
+    "LogThreshold"
+  ],
+  "axiom_audit": [
+    "'FixedPrimeBlocks.hits_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.hits_ge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.hits_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.period_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FixedPrimeBlocks.logarithmic_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "small_examples": "[] 1 widths 1 through 8 checked\n[2, 3, 5] 30 widths 1 through 8 checked\n[2, 3, 5, 7] 210 widths 1 through 8 checked\n[2, 3, 5, 7, 11] 2310 widths 1 through 8 checked",
+  "source_sha256": {
+    "Audit.lean": "db0fa131048f10b6bcdc6c1d6d2227e51e7c0dabce81f7d626c06c8ddf5f9f6d",
+    "BlockCRT.lean": "f791ab56e36e2968f1f8365082181618b43fc5d1154daee70d4ec1bf0dddfe28",
+    "BlockCount.lean": "d7ba7e87ada66b3f98eeeed3c5d9d80afc0f3cdaa6fa35a4e1ae2e2d045264f0",
+    "ExceptionalCount.lean": "8ff05a4c29388bda8e9e8092b0c75cb938aea859877ba33f1cccbca614b3cf65",
+    "LogThreshold.lean": "bafd5adfaf91b90c50e1ee7791028e3c46bb380aa1c1e590929c42a036a04ee2",
+    "MissingPrime.lean": "476afecc83de279dc7f9a5d9a5fba12991be4595b5632b4d6e93c84310da79d8",
+    "PrimeScale.lean": "f07459e94be7ba6a1832a29e37fcfd7e45a0d4a362bbb5879670af65b644bb43",
+    "README.md": "997a5cc88d368300172f7fce098e3310d14a43e34a220eba4dd05c7677a5c6cb",
+    "ReplayModule.lean": "8413b360e10b01cb39f84098e3dd48e70725e3359f74edbdcf6ee6602c1808dd",
+    "WholePeriods.lean": "b9d0a843ab75267e26acfdc72f565d83e7cc6d0d8902b8e87c32a5e8e7e9f9a4",
+    "check_small.py": "0818abc3e4aed44816d21d5bb6a22a54a2430da7fb9e75e08203cebe3b19ed51"
+  }
+}
