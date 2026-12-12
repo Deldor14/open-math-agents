@@ -1,0 +1,6 @@
+OMA guard: ok
+'TensorGap.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'TensorGap.critical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'TensorGap.strict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
