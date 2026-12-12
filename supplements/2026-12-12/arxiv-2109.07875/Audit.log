@@ -1,0 +1,6 @@
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+'GridSeam.missed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridSeam.seam_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridSeam.zero_on_odd_width' depends on axioms: [propext, Classical.choice, Quot.sound]
