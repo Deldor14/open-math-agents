@@ -1,0 +1,8 @@
+1 1 labelled trees verified on six palettes
+2 1 labelled trees verified on six palettes
+3 3 labelled trees verified on six palettes
+4 16 labelled trees verified on six palettes
+5 125 labelled trees verified on six palettes
+6 1296 labelled trees verified on six palettes
+8 distinct 3-colour polynomials at orders up to 5
+Worst pair agrees on 341 of 1331 grid points
