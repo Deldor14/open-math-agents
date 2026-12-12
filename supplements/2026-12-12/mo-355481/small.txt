@@ -1,0 +1,6 @@
+2 4 digraphs checked, largest observed cut constant 1.4426950408889634
+3 64 digraphs checked, largest observed cut constant 2.1640425613334453
+4 4096 digraphs checked, largest observed cut constant 2.1640425613334453
+5 cycle checked 1.8033688011112043
+8 cycle checked 1.4426950408889634
+12 cycle checked 1.4426950408889634

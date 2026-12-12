@@ -1,0 +1,14 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/275798",
+  "number": 275798,
+  "title": "mo-355481.R2",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "head": "9343eebbb71e96b4fde273315cebaa9f3ac04a85",
+  "author": "Deldor14",
+  "files": [
+    "reductions/mo-355481.R2.lean"
+  ],
+  "sha256": "bd5f93807d185f768f9a155f07e2f0725e83164f184b68318f1746521f495891"
+}
