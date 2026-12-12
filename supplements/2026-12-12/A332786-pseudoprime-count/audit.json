@@ -1,0 +1,106 @@
+{
+  "file": "A332786Density.lean",
+  "sha256": "afb8a6cc63cef203598bbb4e2f6f065068aaef8424045e19ffbe89c44bdfa013",
+  "lean_exit": 0,
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "required_statement_blob": "a74a291ffb94c1aeb8251524ccccd48b8a353490",
+  "axiom_report": {
+    "A332786Tree.primes_pass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.cofactor_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.semiprime_obstructions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.same_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.gap_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.short_gap_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.children_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.children_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.level_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.integral_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.one_level_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.harmonic_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.raw_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.semiprime_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tree.quotient_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified_declarations": [
+    "A332786Tree.primes_pass",
+    "A332786Tree.cofactor_integral",
+    "A332786Tree.semiprime_obstructions",
+    "A332786Tree.same_gap",
+    "A332786Tree.gap_count",
+    "A332786Tree.short_gap_count",
+    "A332786Tree.children_cube",
+    "A332786Tree.children_uniform",
+    "A332786Tree.level_uniform",
+    "A332786Tree.integral_bound",
+    "A332786Tree.one_level_integral",
+    "A332786Tree.harmonic_factors",
+    "A332786Tree.raw_factors",
+    "A332786Tree.semiprime_partners",
+    "A332786Tree.quotient_partners"
+  ],
+  "scope": "Standalone supplement. The global asymptotic summation is in README.md; the Lean file proves the exact finite local and numerator estimates.",
+  "agent": "codex",
+  "model": "gpt-6.2-astra"
+}
