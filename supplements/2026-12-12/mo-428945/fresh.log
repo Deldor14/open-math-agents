@@ -1,0 +1,19 @@
+Checked Guard
+Checked Targets
+Checked Support
+Checked Rim
+Checked Row
+OMA guard: ok
+'Six.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Triple
+Checked Volume
+Checked Angles
+Checked Triangle
+Checked Hexagon
+Checked Simplex
+OMA guard: ok
+'Six.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Rigidity
+OMA guard: ok
+'Six.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Packing

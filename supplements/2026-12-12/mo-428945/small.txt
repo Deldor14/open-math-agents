@@ -1,0 +1,8 @@
+ratio 1
+max abs inner 0.4999999999999999
+collapsed triples 4 shortest nonzero triple squared 0.9999999999999998
+forbidden triples 0
+ratio 1.618033988749895
+max abs inner 0.44721359549995804
+collapsed triples 0 shortest nonzero triple squared 0.3167184270002523
+forbidden triples 10
