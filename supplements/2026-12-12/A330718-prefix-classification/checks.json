@@ -1,0 +1,63 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "Prefix718",
+    "Scan718",
+    "ScanSound718",
+    "Nodes718",
+    "Classification718",
+    "Weak718",
+    "Coverage718"
+  ],
+  "replay": "LeanChecker.replayFromImports",
+  "audit": [
+    "'Mixed718.digit_descent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.parent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.scan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.classify' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.fiftythree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.weak_on_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.root_on_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mixed718.covered_card' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pr": {
+    "base": "cdea317f2ca5713654a86cbce60d195e248b2ef9",
+    "head": "0d5f46f6509275e2e9d9d1b7b306ffe7d782d9d5",
+    "branch": "a330718-mixed-prefix-20261212",
+    "path": "reductions/oeis-a330718.R1.H3.R1.lean",
+    "blob": "8630f9915c8062183d73c7d6444859b5eea401e1",
+    "sha256": "c8d1d9864aac4aeec37223415c08cca21ca2b107d0dd083d6ef064095ad264ca",
+    "title": "oeis-a330718.R1.H3.R1",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/275802",
+    "number": 275802,
+    "state": "open",
+    "merged_at": null,
+    "author": "Deldor14"
+  },
+  "sha256": {
+    "Audit.lean": "08f4e75d2eb5175543c513dd1a897504247507b7299b0cd0fabc709eb6832d04",
+    "Classification718.lean": "bd4d3d4f7e3354bee85bc542e2de62711ff39aada092cf6c6313d0153e50da53",
+    "Coverage718.lean": "51f47f0b7fc06f0af711c921259df86c7685353cb5c3fb03468ae4da9b6ea10c",
+    "Nodes718.lean": "4641c6b002d2cf4a73bf2f3268690aa1410e5b90538eb232a9f4e4ebf06e18b8",
+    "Prefix718.lean": "ed66832433a6d79a103e01a0adbeccba983f2023ff094bdc089885da84d8dae4",
+    "README.md": "90c80a5804c6a6ba1d9924e2d3628014e9147bad90ce91c57636b62297b24d80",
+    "ReplayModule.lean": "f29297da0a101c8c7a5f2f798c139b7f4024b10f994f87e4e74716550231fc7e",
+    "Scan718.lean": "fc1acce2be77d99c303b210bfbe99161adaf0cdce60b9bb4a75a682b8cbdc1ea",
+    "ScanSound718.lean": "2a358ea70d3bb450ad2c9c54d931bcb989ab59f064cbb134d3edb6fa15be4f7b",
+    "Weak718.lean": "60bbe2f7e86b57422d36db0ba45a50daa6a6b7fb095cb4639bc2b198e25907ef",
+    "certify.py": "fdb928a1ad65b2ee825ce9ed6447878fdb0b36fcf9c4bf3a173441919e008d1f",
+    "check_small.py": "50881ccd034122cd75f6f013e19ad8eb55e83d80ff5d0a8fc4d96c0d7608f8c5",
+    "examples.log": "ef8572877e25fa5f1240d649ab0f117b89a0c00e1f93737429fb287c4cc21590",
+    "finite.json": "b5d925af9ef073107377973a67c929e49bc15a77703a384a5c71859a7785cd2c",
+    "search.py": "dfb5c1f574b897315410dfbcec39a810d5a3dc39f5df67ab42c7e637986c5aff",
+    "upstream-candidates/child-verdict.json": "a446b10889e44f429e56bacf0fcbe4438ba3589fad59184e8daa3fd14e619c01",
+    "upstream-candidates/proofs/oeis-a330718.R1.H3.R1.H1.lean": "83f031b436a5eb81fe5d9ff5a0c54eadf782d976c04f1296026021db97b2f649",
+    "upstream-candidates/reduction-verdict.json": "b3e20097ad1a2cebc88ab501cdcd66e42d69297687525e82642eae0f9dcd7956",
+    "upstream-candidates/reductions/oeis-a330718.R1.H3.R1.lean": "c8d1d9864aac4aeec37223415c08cca21ca2b107d0dd083d6ef064095ad264ca"
+  }
+}

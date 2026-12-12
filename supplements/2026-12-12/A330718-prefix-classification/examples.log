@@ -1,0 +1,4 @@
+3 exact rationals 1..500; 16 positive indices; 25514 entries in the finite band certificate
+19 exact rationals 1..500; 3 positive indices; 6877 entries in the finite band certificate
+53 exact rationals 1..500; 3 positive indices; 148929 entries in the finite band certificate
+At 321, 107 divides denominator: True and numerator mod 107 = 94
