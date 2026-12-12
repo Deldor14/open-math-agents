@@ -1,0 +1,54 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "Leading",
+    "Prefixes",
+    "BlockCount",
+    "Growth",
+    "Residues"
+  ],
+  "replay": "LeanChecker.replayFromImports",
+  "audit": [
+    "'SevenLeading.hits_sound' depends on axioms: [propext, Quot.sound]",
+    "'SevenLeading.surviving_of_miss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'DigitBlock.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'DigitBlock.eleven_digits' depends on axioms: [propext]",
+    "'DigitBlock.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'DigitBlock.covers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'DigitBlock.count_below' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pr": {
+    "base": "1e6abfc6f3851c11f7aa95e61b05e679bb066d8e",
+    "head": "bbbaa2ba33a049b22feb47d08923ee08fea6be2f",
+    "branch": "a391205-left-decades-20261212",
+    "path": "reductions/oeis-a391205.R1.H1.R3.H1.R1.lean",
+    "blob": "4be7ecf21d2694998d43fdb680cd4bc3cc0bc120",
+    "sha256": "1e24cdf7e40b028d69759c195c80d8cc3497941dc66b576bad9fc0f5177a6e9b",
+    "title": "oeis-a391205.R1.H1.R3.H1.R1",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/276081",
+    "number": 276081,
+    "state": "open",
+    "merged_at": null,
+    "author": "Deldor14"
+  },
+  "sha256": {
+    "Audit.lean": "9cdaa1f6aca54e0d43097e2f397c142c119bb85b7d9bf23ad1ee248bb9ba51d0",
+    "BlockCount.lean": "3a8fc2b41f64c18cb3a642ed5b47cd5534568a15b59e9e21df0e2488f8ef8272",
+    "Growth.lean": "0405370a35fcf1892ae4ecbfd1c20330ae6d7cfa3c990600ea2bec84e4f1f348",
+    "Leading.lean": "fbf4bd9acf75191fc98bb3ef9aed5acf36660746ab016eed03a33abd84bb69ea",
+    "Prefixes.lean": "9968bed1f9e08602f1fdf8b23732e28b15f33bdc901e95e21db6d82543d94991",
+    "README.md": "ac50769d9de1a50b8fb46a8ef77a2494a501e1140e965418c9ef3e1dfffec3a0",
+    "ReplayModule.lean": "f29297da0a101c8c7a5f2f798c139b7f4024b10f994f87e4e74716550231fc7e",
+    "Residues.lean": "5e9ae1411493acd41da36dcc6f10d40a9df23ba90e1f72967b1c9608ac90618b",
+    "examples.log": "dda4ff2b581a34183300dad60c7bd21e86fca4b8190f7ea42af4864c6b3d5d30",
+    "generate.py": "99cb742d381a3951a6d443efa986247dd9e51c748704e415b11cec6528a9f50b",
+    "small.py": "c91ce4b029ea01c5a5c0ac0969794304444108471a31b0deb2804d324d30debf",
+    "upstream-candidates/child-verdict.json": "251c3f5ce0d4f195746d9dd1f1dcb11ed3a9730c3b45636125f4331676efc38f",
+    "upstream-candidates/proofs/oeis-a391205.R1.H1.R3.H1.R1.H1.lean": "9d5f099be850ba583162a31dcc871a05f7d24f41097e277e8d8300830583ac59",
+    "upstream-candidates/reduction-verdict.json": "9ac86120950df51a05d081636a3f2b4da703fa061cb90266cb959ebbbce30082",
+    "upstream-candidates/reductions/oeis-a391205.R1.H1.R3.H1.R1.lean": "1e24cdf7e40b028d69759c195c80d8cc3497941dc66b576bad9fc0f5177a6e9b",
+    "verify_small.py": "b751f7aae0641bb01805e9f816b775b36d2dcdec864fe20ec8b2632d980ca656"
+  }
+}
