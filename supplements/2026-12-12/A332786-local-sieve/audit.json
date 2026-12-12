@@ -1,0 +1,75 @@
+{
+  "file": "A332786LocalSieve.lean",
+  "sha256": "96054a118612ea359d60198ebf808be159215bc7cda1e90289556fccaf586d6a",
+  "lean_exit": 0,
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "required_statement_blob": "a74a291ffb94c1aeb8251524ccccd48b8a353490",
+  "axiom_report": {
+    "A332786Band.cleared_harmonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.scan_good": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A332786Band.band_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.cofactor_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.prime_fails_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.cofactor_tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.excludes_multiples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.all_cofactor_towers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Band.coprime_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified_declarations": [
+    "A332786Band.cleared_harmonic",
+    "A332786Band.scan_good",
+    "A332786Band.band_bound",
+    "A332786Band.cofactor_fails",
+    "A332786Band.prime_fails_six",
+    "A332786Band.cofactor_tower",
+    "A332786Band.excludes_multiples",
+    "A332786Band.excluded",
+    "A332786Band.all_cofactor_towers",
+    "A332786Band.coprime_product"
+  ],
+  "scope": "All 62 prime obstructions and exact mixed-cofactor tower laws proved entirely in this file. Every finite certificate is recomputed in the kernel.",
+  "agent": "codex",
+  "model": "gpt-6.2-astra"
+}
