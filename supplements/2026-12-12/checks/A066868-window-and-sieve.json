@@ -1,0 +1,123 @@
+{
+  "lean": "4.33.1",
+  "statement_blob": "af26ed8b5894a6f8a9276462633276cd7f236c24",
+  "archive_parent": "b91a7fd2e59f55849e16c3df999a90493bf31641",
+  "modules": {
+    "MomentWeighted.lean": {
+      "sha256": "0f896076d40cb21a567a6d956ec9d2f7d3a2550255e5fb93585064568ab23913",
+      "lean_exit": 0,
+      "ax": [
+        "'SafeMoments.lowerCut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.band_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BandRecip.lean": {
+      "sha256": "12f5d90a0a413a672c7836024c3b7edfaaf0bf96eaffdfb62b5db4376960d1e3",
+      "lean_exit": 0,
+      "ax": [
+        "'SafeMoments.reciprocal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BandShift.lean": {
+      "sha256": "093561272cdd188e30fcae748b2a8a03913b24d99284f0500415c77067440f60",
+      "lean_exit": 0,
+      "ax": [
+        "'SafeMoments.window_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BandDensity.lean": {
+      "sha256": "cd98ddbc5b06909422b8fb5307095652d344ddcf57142cbb00bff4f462972bdc",
+      "lean_exit": 0,
+      "ax": [
+        "'SafeMoments.single_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.finite_density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.full_window_density' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BandConsequences.lean": {
+      "sha256": "b57c2326e2e0ba0cfc6b75d0dc8982e811fa65f433768f8cd3e17f50db7c5d35",
+      "lean_exit": 0,
+      "ax": [
+        "'SafeMoments.global_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.covered_iff_empty_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.rough_iff_windows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.covered_iff_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SafeMoments.log_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "APKernel.lean": {
+      "sha256": "8566654d6d2a8409355e7f8c6dc9c5179c5c1a780506d303155cbce1eb08d7c0",
+      "lean_exit": 0,
+      "ax": [
+        "'ProgressionSieve.copMass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ProgressionSieve.transform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ProgressionSieve.smallWeights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ProgressionSieve.mainTerm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "APScore.lean": {
+      "sha256": "8161d826cc66273edbaf7e84b59e024c0074a800a016f06812124ea701765c15",
+      "lean_exit": 0,
+      "ax": [
+        "'ProgressionSieve.squareBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ProgressionSieve.largePrimes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ProgressionSieve.brun' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "APDensity.lean": {
+      "sha256": "dcf6baba41277e72d9a09ca36dcb754d33e8886601aae4eb39dd386d46c61871",
+      "lean_exit": 0,
+      "ax": [
+        "'ProgressionSieve.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "dependency_blobs": {
+    "MomentWeighted.lean": "c99aeb59ac048fd3d61a3a7ef90f65c8662ba869",
+    "MomentCut.lean": "68cedd4b0a96fc79d820f14ebee82fccc4cc3212",
+    "MomentContinuous.lean": "3b2c9bfb11d0666f9047d52dc9d29864f044665b",
+    "MomentPolynomial.lean": "733503aefb57e612e7b9abc796017f2c751e2560",
+    "PrimeVariance.lean": "f599017495957d2d37801c6730342e92a1bc25e7",
+    "DivergentAP.lean": "1cfa315b7306975f41ff8457a749d6ea1433912d",
+    "WindowTheory.lean": "129ea8efb39ae6ec46b5ae25e96ec3058893a433",
+    "Uniform.lean": "3104277c5da8692b943634ca69898eff57478bd1",
+    "APWindow.lean": "f2825c351880c5bf1d3c76788463a73f1fed6d1a",
+    "FirstHit.lean": "e7d06dc05076c0f25447d8e57e0fa68d7a98e614",
+    "SafeWindows.lean": "65f808f20bf3ff7fd6cb6f2d1b57bcf37d1fcf1b",
+    "BandRecip.lean": "c71595b3221eaa96da6db68e9982f2b26f24e896",
+    "BandShift.lean": "1886715e89b562beb645f72172d6a3794dea748f",
+    "BandDensity.lean": "499f5c337d1c192ba952b2d1a62b71892c49e98d",
+    "PowerGrowth.lean": "71de2c2940654eb40bc125402bcd791051d78ff1",
+    "PowerIntervals.lean": "c5a3d429287706690977d46c3b0631f9ba00d851",
+    "FullDensity.lean": "c5978988a8c4b5405fc608f3b44da1306dad909d",
+    "HarmonicDichotomy.lean": "ad7ce8ecfe8e04b5939be91380d7c03f518b426c",
+    "FirstHarmonic.lean": "2065a16baa39572467e846ea04568de17150e107",
+    "ExactHarmonic.lean": "9fa3aa570602974f57d8502fef05c5756158327b",
+    "HarmonicLower.lean": "600cb140da07477495756335e7b8340b01bc9fed",
+    "PrimeSuccess.lean": "1b0361f5c6f9ef554aaeeba675a03ea5271c814a",
+    "HarmonicClasses.lean": "3b24b8f1232c03d7a331f30bdbe37e9fe797cfdf",
+    "ClassGrowth.lean": "576f991802852997614e900ace216119563343fe",
+    "ResidueCount.lean": "149ea2c24da3538dd045f32ae605aed6dab92139",
+    "SieveResults.lean": "338e78ba60765839dd893e66d117d1f6a3e91b12",
+    "SieveKernel.lean": "b4cb13350c43c95492bd652814c07a8bab189588",
+    "Smooth.lean": "7811b537c4f4a9ef7fe409b9f793283fa6949c2e",
+    "HarmonicEquivalence.lean": "0aa6d968e4e44f74e108f58e7af1e581af6db611",
+    "BandConsequences.lean": "aeccc4b4f8f743f09e82bf15e4eb6062bc3bdfcf",
+    "APKernel.lean": "d80a5e0d8b7a9b6edfac232c28c3734f71817f11",
+    "APScore.lean": "c670cc75301ede3e259137f8f4319c4eb03cbda4",
+    "APDensity.lean": "f9153e7fb8a9d8b8ab15b33b56d68e50313d95f7"
+  },
+  "leanchecker": {
+    "exit": 0,
+    "modules": [
+      "MomentWeighted.lean",
+      "BandRecip.lean",
+      "BandShift.lean",
+      "BandDensity.lean",
+      "BandConsequences.lean",
+      "APKernel.lean",
+      "APScore.lean",
+      "APDensity.lean"
+    ]
+  }
+}
