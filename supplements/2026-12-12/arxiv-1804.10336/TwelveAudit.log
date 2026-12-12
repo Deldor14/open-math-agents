@@ -1,0 +1,2 @@
+OMA guard: ok
+'TwelveBook.twelve_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
