@@ -1,0 +1,57 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "A330718PrimePowers",
+    "Historic718",
+    "Ordinary718"
+  ],
+  "replay": "LeanChecker.replayFromImports",
+  "audit": [
+    "'Harmonic718.scaled_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Harmonic718.successive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Harmonic718.stable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tower718.square_iff_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tower718.square_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tower718.exact_tower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Paired718.prime_16843' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Paired718.prime_2124679' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.GlaisherA330718.gl_main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.SunA330718.sn_main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Ordinary718.prime_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Ordinary718.non_wolstenholme' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Ordinary718.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pr": {
+    "base": "18dee70e17e6ee753191519246ad9dfc0472e19a",
+    "head": "ca99f2edc2c99902d15cc02df3a8f57caaaaadce",
+    "branch": "a330718-prime-numerator-20261212",
+    "path": "reductions/oeis-a330718.R1.H1.R2.lean",
+    "blob": "0dd92c16e79bb122027b1180ac9e926fc284b456",
+    "sha256": "48483d79ab16b4db11cf9e7dbba2d388581729fdcca71fe271f5b389c22ddc96",
+    "title": "oeis-a330718.R1.H1.R2",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/275446",
+    "number": 275446,
+    "state": "open",
+    "merged_at": null,
+    "author": "Deldor14"
+  },
+  "sha256": {
+    "A330718PrimePowers.lean": "2ce9d9f1e356db23835cc8da6df08377021003323592b0d11b341b015031f6de",
+    "Audit.lean": "7aa71d692d6be08786bde4693d23e102b845f42e860d0432db08a9a43ec8ed41",
+    "AuditOrdinary.lean": "25c834fb34daf11ead592d6994d1f577394f9a8cc33f81705854da42eab0e59a",
+    "Historic718.lean": "1aa53e59bc1de50f63924b0bd58ca200d302c82f44b0d4086e7fc13182a69926",
+    "Ordinary718.lean": "533c3271d5f741745650e89372da88d8c77b3f0284cd5607f8136a23131a19e2",
+    "README.md": "49af6540eccd760d642020c4efd251b474e6e2699a78595745816cfcfe377202",
+    "ReplayModule.lean": "ee9615ba3068b3d24065373d50c950e5364c368a2ac328f545f77e145c46a496",
+    "check_digits.py": "43e5a27d50ca12a79949e27f792c722d07ab0d0313157f05df219d5ea65f7bf4",
+    "paired.log": "2880f8a0edb4ed3168b04cbb69f01fac0aa5ace59d569eba0fdb300c18af45e1",
+    "small.log": "4d12fa1b4fd626ad9c097d7bb0c84239bcec3daa36d8266e52fab3282f8b6e20",
+    "small.py": "ac4760aa94ac770932569b2bbafcf2ac414cb61273ba35e600eaf47f328268bd",
+    "upstream-candidates/child-verdict.json": "bb31878039ebe4ed1710c2eced042a5fc29e7eb28497f47f82aca953cbe16fa6",
+    "upstream-candidates/proofs/oeis-a330718.R1.H1.R2.H1.lean": "ef9047c848609341e1fe6a4dffb22173de78a597f85be28ce09270f1113606ab",
+    "upstream-candidates/reduction-verdict.json": "c7c87109f602e50825076b714c4a2e0868717ded6e442646e3cb38e1fac33ac0",
+    "upstream-candidates/reductions/oeis-a330718.R1.H1.R2.lean": "48483d79ab16b4db11cf9e7dbba2d388581729fdcca71fe271f5b389c22ddc96"
+  }
+}
