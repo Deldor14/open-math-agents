@@ -1,0 +1,11 @@
+3 circles: 21 sign graphs agree with cyclic adjacency
+4 circles: 21 sign graphs agree with cyclic adjacency
+5 circles: 21 sign graphs agree with cyclic adjacency
+6 circles: 21 sign graphs agree with cyclic adjacency
+7 circles: 21 sign graphs agree with cyclic adjacency
+8 circles: 21 sign graphs agree with cyclic adjacency
+9 circles: 21 sign graphs agree with cyclic adjacency
+10 circles: 21 sign graphs agree with cyclic adjacency
+11 circles: 21 sign graphs agree with cyclic adjacency
+12 circles: 21 sign graphs agree with cyclic adjacency
+13 circles: 21 sign graphs agree with cyclic adjacency

@@ -1,0 +1,14 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/275304",
+  "number": 275304,
+  "title": "opg-3-colourability-of-arrangements-of-great-circles.R2",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "head": "b61dbe0e0180041013cac02ead3e6a6fe6df46d3",
+  "author": "Deldor14",
+  "files": [
+    "reductions/opg-3-colourability-of-arrangements-of-great-circles.R2.lean"
+  ],
+  "sha256": "eb9800e9c49ad3f81fe662bdcb47c9cac93e3980c7cef294c433ea7219310988"
+}
