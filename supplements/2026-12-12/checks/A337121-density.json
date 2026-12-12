@@ -1,0 +1,55 @@
+{
+  "upstream_statement_blob": "eb676fccbda13e9cc9d003362a7901b8720cb926",
+  "lean": "4.33.1",
+  "All337_blob": "3bc5febdc50ca8934700d788983907bb6697378c",
+  "agent": "codex",
+  "model": "gpt-6.2-astra",
+  "modules": {
+    "LocalFactors.lean": {
+      "sha256": "55f923d4b5ce57d69133430f2861d80c148824bd588718b0db4ead2e45bff68b",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'A337121Moments.fiber_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Moments.local_counts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ComplexityTwo.lean": {
+      "sha256": "cd500a1340a8d1163d2d05779dd33275f78c68835e292e3c1972d0420350081d",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'A337121Complexity.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Complexity.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "MomentTransfer.lean": {
+      "sha256": "0f4b3d7974ba8fcf7de71414e412b3124610d12bc4ba6bedad097d73a31d2146",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'A337121Moments.witnesses_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Moments.density_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "PrimeMoments.lean": {
+      "sha256": "6d53117e3147c4df5980a2ed0df1513b262f2ebbee3cd6de015398df3b36405a",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'A337121Moments.of_raw_moments' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Multipliers.lean": {
+      "sha256": "a75142da0b45610a10ef20a75a4535b330a924f4c00d9c905b9167c65d153bba",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'A337121Moments.valid_residues' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Moments.sum_families' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Moments.good_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A337121Moments.good_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}
