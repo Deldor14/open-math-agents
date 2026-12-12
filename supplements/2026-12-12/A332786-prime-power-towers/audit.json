@@ -1,0 +1,80 @@
+{
+  "file": "A332786PrimePowers.lean",
+  "sha256": "dcbd2f7ff8fa0c8da8a89ae43617a3613fb1cb97c0663e449cfe5569cc55be96",
+  "lean_exit": 0,
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "required_statement_blob": "a74a291ffb94c1aeb8251524ccccd48b8a353490",
+  "axiom_report": {
+    "A332786Tower.block_correct": [
+      "propext"
+    ],
+    "A332786Tower.digit_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.tower_mod_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.square_iff_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.square_of_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.exact_tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.depth_three_of_digit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.exceptional_tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.exceptional_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.exceptional_16843": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A332786Tower.exceptional_2124679": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified_declarations": [
+    "A332786Tower.block_correct",
+    "A332786Tower.digit_sound",
+    "A332786Tower.tower_mod_six",
+    "A332786Tower.square_iff_fifth",
+    "A332786Tower.square_of_power",
+    "A332786Tower.exact_tower",
+    "A332786Tower.depth_three_of_digit",
+    "A332786Tower.exceptional_tower",
+    "A332786Tower.exceptional_7",
+    "A332786Tower.exceptional_16843",
+    "A332786Tower.exceptional_2124679"
+  ],
+  "scope": "Prime-power tower law, recurrence and exceptional base certificates. The 10^11 range additionally uses Sun and Booker et al. as cited in README.md.",
+  "agent": "codex",
+  "model": "gpt-6.2-astra"
+}
