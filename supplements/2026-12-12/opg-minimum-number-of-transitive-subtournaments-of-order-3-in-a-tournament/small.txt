@@ -1,0 +1,19 @@
+All 64 paired orientation profiles extend a cyclic triangle.
+3 0 triples, 100 orientations
+4 1 triples, 100 orientations
+5 2 triples, 100 orientations
+9 9 triples, 100 orientations
+10 12 triples, 100 orientations
+11 15 triples, 100 orientations
+15 30 triples, 100 orientations
+16 35 triples, 100 orientations
+17 40 triples, 100 orientations
+21 63 triples, 100 orientations
+22 70 triples, 100 orientations
+23 77 triples, 100 orientations
+27 108 triples, 100 orientations
+28 117 triples, 100 orientations
+29 126 triples, 100 orientations
+45 315 triples, 100 orientations
+46 330 triples, 100 orientations
+47 345 triples, 100 orientations

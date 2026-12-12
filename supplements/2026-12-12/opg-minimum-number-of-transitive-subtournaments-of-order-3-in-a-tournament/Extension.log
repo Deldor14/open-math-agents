@@ -1,0 +1,2 @@
+OMA guard: ok
+'Spokes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]

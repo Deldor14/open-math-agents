@@ -1,0 +1,14 @@
+Checked Guard
+Checked Targets
+Checked Route
+Checked Attach
+OMA guard: ok
+'Spokes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Extension
+Checked Core
+OMA guard: ok
+'Spokes.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Build
+OMA guard: ok
+'Spokes.odd_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Midpoint
