@@ -1,0 +1,23 @@
+'SharpEscape.hyperbola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpEscape.small_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpEscape.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpEscape.two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveredShift.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveredShift.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFamily.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFamily.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFamily.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFamily.three_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+All337.lean:545:50: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SmoothWindow.extract_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothWindow.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothWindow.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothProgression.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothProgression.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothProgression.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothProgression.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
