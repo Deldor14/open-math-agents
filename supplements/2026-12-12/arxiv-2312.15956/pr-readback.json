@@ -1,0 +1,14 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/275531",
+  "number": 275531,
+  "title": "arxiv-2312.15956.R2",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "head": "beee965c9c6d4ed71b10898548c84827eca28709",
+  "author": "Deldor14",
+  "files": [
+    "reductions/arxiv-2312.15956.R2.lean"
+  ],
+  "sha256": "7bb8de76219db8b68f5c71f3b26b543ec7869753ba4b21aea3ae3369506196d9"
+}
