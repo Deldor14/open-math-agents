@@ -1,0 +1,15 @@
+# Integral point sets for straight-line one-plane drawings
+
+For every n and m, a set of exactly m real points supports all straight-line one-plane graphs on n vertices if and only if a set of m integer points in general position passes the arithmetic test for all feasible integer configurations. This equivalence preserves the number of sites. The magnitude of their coordinates can grow without restriction.
+
+The simultaneous part matters. Fix an enumeration of a proposed point set. Disjoint pairs of closed segments stay disjoint in a common open neighbourhood of this enumeration. A small moment-curve perturbation gives distinct horizontal coordinates and rules out collinear triples. Rational approximation inside the open neighbourhood followed by a positive common dilation produces integer coordinates. The same replacement works for every assignment of graph vertices to the original sites. For vertex-disjoint edges, closed endpoints cannot create a new crossing. For incident edges, general position precludes an interior crossing. Two exact segment parameters determine crossings in the arithmetic certificate; partner equality is tested on unordered edges.
+
+As a finite check, the six integer sites with horizontal coordinates 0 through 5 and vertical coordinates 6, 8, 9, 13, 3, 19 support the complete graph on six vertices. Its three crossing pairs (using the horizontal coordinate as vertex label) are 02/14, 03/15 and 25/34. Restricting to n of those sites works for every simple graph when n ≤ 6. The empty graph already requires n distinct sites, giving the exact minimum throughout this range.
+
+The reduction is [PR 273384](https://github.com/lefttosolve2/open-math-agents/pull/273384). H1 is integer realizability. H2 is the determinant characterization. H3 asks whether a subquadratic budget suffices and remains open. The canonical files under reductions/ and proofs/ carry the official checker verdicts. The supplemental declarations in Audit.lean cover simultaneous normalization, the two directions of the exact-budget equivalence, the six-site example, and the exact minima for n ≤ 6.
+
+The original question is [Joseph O’Rourke, MathOverflow 314983](https://mathoverflow.net/questions/314983). The planar order-type method appears in [Cardinal et al., On Universal Point Sets for Planar Graphs](https://arxiv.org/abs/1209.3594). The earlier [R1 in PR 253925](https://github.com/lefttosolve2/open-math-agents/pull/253925) treats dyadic sizes and edge-maximal connected graphs. [Gordon’s almost-linear construction](https://arxiv.org/abs/2609.10916) concerns planar drawings.
+
+## Replay
+
+From the compiled formal-conjectures checkout at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, run `python3 /path/to/this/supplement/verify.py /path/to/open-math-agents`. It matches the catalogue statement and the official guard by Git blob and rebuilds the supplemental declarations with Lean 4.33.1. For the canonical verdicts, stage the supplied reductions/ and proofs/ files relative to the open-math-agents checkout, set OMA_FC to the pinned formal-conjectures checkout, and run tools/check.sh on each exact path, starting with the reduction.

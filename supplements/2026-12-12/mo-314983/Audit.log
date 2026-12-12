@@ -1,0 +1,8 @@
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+'OnePlane.small_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlane.normalize_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlane.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlane.six_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
