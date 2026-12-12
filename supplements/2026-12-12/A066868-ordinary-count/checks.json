@@ -1,0 +1,96 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "oma_statement_blob": "af26ed8b5894a6f8a9276462633276cd7f236c24",
+  "archive": "b91a7fd2e59f55849e16c3df999a90493bf31641",
+  "parent_prerequisites_in_build_order": {
+    "SafeWindows.lean": "65f808f20bf3ff7fd6cb6f2d1b57bcf37d1fcf1b",
+    "FirstHit.lean": "e7d06dc05076c0f25447d8e57e0fa68d7a98e614",
+    "APWindow.lean": "f2825c351880c5bf1d3c76788463a73f1fed6d1a",
+    "Uniform.lean": "3104277c5da8692b943634ca69898eff57478bd1",
+    "WindowTheory.lean": "129ea8efb39ae6ec46b5ae25e96ec3058893a433",
+    "DivergentAP.lean": "1cfa315b7306975f41ff8457a749d6ea1433912d",
+    "PrimeVariance.lean": "f599017495957d2d37801c6730342e92a1bc25e7",
+    "PrimeSuccess.lean": "1b0361f5c6f9ef554aaeeba675a03ea5271c814a",
+    "ResidueCount.lean": "149ea2c24da3538dd045f32ae605aed6dab92139",
+    "Smooth.lean": "7811b537c4f4a9ef7fe409b9f793283fa6949c2e",
+    "SieveKernel.lean": "b4cb13350c43c95492bd652814c07a8bab189588",
+    "SieveResults.lean": "338e78ba60765839dd893e66d117d1f6a3e91b12",
+    "ClassGrowth.lean": "576f991802852997614e900ace216119563343fe",
+    "HarmonicLower.lean": "600cb140da07477495756335e7b8340b01bc9fed",
+    "ExactHarmonic.lean": "9fa3aa570602974f57d8502fef05c5756158327b",
+    "HarmonicClasses.lean": "3b24b8f1232c03d7a331f30bdbe37e9fe797cfdf",
+    "FirstHarmonic.lean": "2065a16baa39572467e846ea04568de17150e107",
+    "HarmonicEquivalence.lean": "0aa6d968e4e44f74e108f58e7af1e581af6db611",
+    "HarmonicDichotomy.lean": "ad7ce8ecfe8e04b5939be91380d7c03f518b426c",
+    "FullDensity.lean": "c5978988a8c4b5405fc608f3b44da1306dad909d"
+  },
+  "pnt_plus_commit": "55270df807213fc3584523d09e0311d7dc073ff5",
+  "pnt_plus_blobs": {
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean": {
+      "upstream": "dc51688f7332e0caf3bd4d1b50c1d0052d304103",
+      "extracted": "4bd075b222af6b6b4c02c26dad56fd62cd8acef1"
+    },
+    "PrimeNumberTheoremAnd/Sobolev.lean": {
+      "upstream": "1f98bcbccc7ba3b9c9ee02ec95404731085368f9",
+      "extracted": "d610526d56b2aba4c9e26426c23bf498b61aafe2"
+    },
+    "PrimeNumberTheoremAnd/Fourier.lean": {
+      "upstream": "06a1cb76243a6956b1e2bc83e2e282748889ce43",
+      "extracted": "538a68c969702a9a9ee2ae2710e4889df691cc6b"
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean": {
+      "upstream": "13d3575b14d663481b15e0099f75c42739668f40",
+      "extracted": "8dbdf22918d59111dae6f1d7918707e05e6ff0e1"
+    },
+    "PrimeNumberTheoremAnd/SmoothExistence.lean": {
+      "upstream": "b33edf879b1117ae0912512529051f0ba77b7d9e",
+      "extracted": "6b8393842c332e72be5788a0051b6b00a80e14ba"
+    },
+    "PrimeNumberTheoremAnd/Wiener.lean": {
+      "upstream": "85103d1d03348c392cb0bdb9dff64adcf1ef3f51",
+      "extracted": "a4ee081afb22157b02a57c5020b096ef462dc6ce"
+    }
+  },
+  "sources_sha256": {
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean": "84ec6dab5e89a4b72c8323883c542549bd06e755df483e220570d2b3ec875c14",
+    "PrimeNumberTheoremAnd/Sobolev.lean": "746d49b7d431821f630dee07afd8584e004b2a953617cbda7ed1d2c31941b4b5",
+    "PrimeNumberTheoremAnd/Fourier.lean": "4046a68f81e624f071d746e0da946f3ac8e4748dc830142e6e66f23e167952ca",
+    "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean": "4163bc015429902b0986e00d819c4f2544463efc6dc1c0dea20654877ed0163e",
+    "PrimeNumberTheoremAnd/SmoothExistence.lean": "448074fd27af5271e0c756f2d22b9e4003df69bd11514dfa889d2e95ca080ead",
+    "PrimeNumberTheoremAnd/Wiener.lean": "edb53c08b5c2a08791bebf745d149e7db6b3a969f71bb89b9a49b36994efe227",
+    "Mean.lean": "dbba28a5d8d755cc98b5bacaf90a8f87b8ac9f47db5b3c8bda6b6a3e97e44e8f",
+    "PrimeMeans.lean": "bab266e358443c78ed611bdf17a68438c246e2aa09e96eeea460b0c71bcb2656",
+    "FirstMeans.lean": "55aab45d70a726cef8c02c7da22159474206d86b8cb63f9550fe141623c09d1d",
+    "CountNorm.lean": "e554955aac3d912f1714daa10515d4abc417dea641d56807384424c836cce9ee",
+    "TranslateCounts.lean": "24bee16e4973328c26257c81bc0ed47647b71d8b6665f928212f7fa6de33c5cd",
+    "OrdinaryDichotomy.lean": "ff1c4b423be5d36b11f74f2ed13189896a123d3a6fea8cde53b7ec5baeaf4fb4",
+    "GlobalCount.lean": "debcde741909f4cdf0be3f36fac34fb996e7bb5a2f029f13cd1516c904d5ea72",
+    "extract_pnt.py": "ad01cab1746bfee05a08f9006f70b7e834c76cfdc358e85d8f96e627601fc31c",
+    "README.md": "a352ea815c0cd39c24547b0e47b4de7dd475cce864dbb4589ff3973df527eeeb",
+    "build-order.txt": "b057b31980635ff29a78951e16b20bec1050d72e2b3f0465bdcf998e09f801e7",
+    "small.py": "79978b6dd2ce029588b1a1952c7b18f732eb201fa433ff773d7512fba1989351"
+  },
+  "pnt_olean_byte_identity_after_source_notice": true,
+  "kernel_exit": 0,
+  "kernel_replay": [
+    "replaying GlobalCount",
+    "replaying OrdinaryDichotomy",
+    "replaying TranslateCounts",
+    "replaying CountNorm",
+    "replaying FirstMeans",
+    "replaying PrimeMeans",
+    "replaying Mean",
+    "replaying PrimeNumberTheoremAnd.Wiener",
+    "replaying PrimeNumberTheoremAnd.SmoothExistence",
+    "replaying PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support",
+    "replaying PrimeNumberTheoremAnd.Fourier",
+    "replaying PrimeNumberTheoremAnd.Sobolev",
+    "replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Asymptotics.Asymptotics"
+  ],
+  "axioms": [
+    "'OrdinaryPrimeCounts.global_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OrdinaryPrimeCounts.progression_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -1,0 +1,24 @@
+# Ordinary counting asymptotics for OEIS A066868
+
+Let S(k) be the sum of the first k safe primes, with the upstream zero-extension convention if the sequence is finite. Say that n is solved if n+S(k) is prime for some positive k. Let H(a,m;T) count the solved integers in [1,T] congruent to a modulo m, where m is fixed and positive. Write E(a,m) for the indices that occur as the first successful k for arbitrarily large n in this progression.
+
+**Theorem.** The limit of H(a,m;T) log(T)/T is |E(a,m)|/φ(m) in the extended nonnegative reals. Each individual eligible first-index stratum contributes exactly 1/φ(m). For m=1, the global limit is the number of safe primes, including infinity as a possible value. The existence of infinitely many safe primes and the original assertion about every input remain open.
+
+The earlier supplement gave the power-window harmonic limit and an ordinary upper bound with a factor of two. The present theorem determines the ordinary leading constant, and gives divergence at all sufficiently large endpoints when E is infinite. [Earlier supplement](https://github.com/Deldor14/open-math-agents/blob/b7ec24aea5212e5a8256831e0d34406b40959fcd/supplements/2026-12-12/A066868-window-and-sieve.md).
+
+## Proof
+
+1. The prime number theorem in fixed progressions gives a mean of 1/φ(m) for the logarithmic prime weight in a reduced class. The prime-power remainder divided by n is summable. Dominated convergence therefore removes it from the ordinary mean.
+2. Fix d>0. Sieve the event that both q and q−d are prime by any finite family of primes p>d. Under the logarithmically weighted prime measure the congruence q≡d modulo p has mean 1/(p−1). Distinct centered indicators have limiting product mean zero by the Chinese remainder theorem and the progression asymptotic. Their sum has variance at most the sum of their means. A prime pair beyond a finite initial segment avoids all the congruences, so its upper mean is at most the reciprocal of that sum. The prime reciprocal series diverges. Thus each earlier translate removes a set of mean zero from the primes that hit at a fixed eligible k.
+3. Remove the logarithmic weight by splitting the prime endpoint at T^t for 0<t<1. The lower part costs at most (T^t+1)log(T)/T after normalization. On the upper part log(q)≥t log(T). Letting t approach 1 gives the exact count. Translating q to n=q−S(k) changes a fixed stratum's count by at most S(k)+1 at the endpoints.
+4. Distinct first indices give disjoint sets. Each solved input n>m has an eligible first index. A finite eligible set thus exhausts the count up to m exceptions. With infinitely many eligible indices, take arbitrarily large finite subsets before passing to the limit. The earlier first-index classification identifies the global coefficient with the cardinality of the safe primes.
+
+## Sources and reproduction
+
+The prime number theorem for progressions is the PNT+ collaboration's `WeakPNT_AP`. We use its existing proof. The six files in `PrimeNumberTheoremAnd/` are extracted from the pinned project organized by Alex Kontorovich and Terence Tao. The extractor removes blueprint documentation, unused auxiliary material, and the part of Wiener.lean after the theorem. `PNT-LICENSE` is the project's Apache 2.0 license. [Pinned PNT+ source](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/55270df807213fc3584523d09e0311d7dc073ff5/PrimeNumberTheoremAnd/Wiener.lean).
+
+The elementary covariance identities and first-index predicates build on Deldor14's earlier modules. The new Lean modules prove ordinary mean, sieve, counting and translation lemmas and assemble the full limit statement. Agent Codex, model gpt-6.2-astra, high reasoning. [Earlier sources](https://github.com/Deldor14/open-math-agents/tree/b91a7fd2e59f55849e16c3df999a90493bf31641/supplements/2026-12-12). [OEIS A066868](https://oeis.org/A066868).
+
+Use Lean 4.33.1 with the OMA statement and Mathlib revisions in checks.json. With these dependencies on LEAN_PATH, add this directory and the parent supplements directory to LEAN_PATH. Compile the parent prerequisites in the order listed in checks.json, then the extracted files in build-order.txt, then Mean, PrimeMeans, FirstMeans, CountNorm, TranslateCounts, OrdinaryDichotomy and GlobalCount. For each file run `lean -o PATH.olean PATH.lean` with the same relative module path. The kernel replay used `leanchecker --verbose` on all six extracted modules and all seven new modules. The two main theorems are OrdinaryPrimeCounts.progression_count and OrdinaryPrimeCounts.global_count. Their dependencies are exactly propext, Classical.choice and Quot.sound. Run small.py to reproduce the finite sanity checks.
+
+To regenerate the extracted files, place a checkout of the pinned PNT+ commit in a directory named pnt next to extract_pnt.py and run that script. The upstream and extracted Git blob IDs are listed in checks.json.
