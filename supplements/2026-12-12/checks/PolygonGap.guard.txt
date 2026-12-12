@@ -1,0 +1,8 @@
+OMA guard: ok
+OMA guard: ok
+'OMA.Opposite.noOverlappingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Opposite.missedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.MotionFilter.oneChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.MotionCompact.finiteTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.MotionCompact.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PolygonGap.threePieceDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
