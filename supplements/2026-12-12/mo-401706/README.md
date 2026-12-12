@@ -1,0 +1,17 @@
+# The exact range of a variable column in a matching matrix
+
+Supplement to [MO 401706](https://mathoverflow.net/questions/401706/sum-of-perfect-matching-construction). For square binary matrices of order n≥1, fix every entry outside a single column. If some setting of that column gives exactly one perfect matching, every setting gives at most 2^(n−1) perfect matchings. A single fixed Hessenberg background attains every count from 0 to 2^(n−1), inclusive. Thus the least order covering the entire interval [0,K] with a variable column is 1+ceil(log₂ K) for K≥1.
+
+**Upper bound.** Relabel columns along a matching that is unique for one setting. After the distinguished row and its partner column are removed, the identity is the unique matching of the remaining square matrix. Among any remaining set of labels there is a row with no off-diagonal successor in that set. Otherwise iterating chosen successors gives a directed cycle whose rotation is an alternative matching. For any matching of the bordered matrix, this row uses its diagonal or the distinguished column. Remove the row from the active set, swapping the two columns in the second case. The bit specifying the case and the resulting permutation recover the original. Induction gives the stated bound for every background.
+
+**Construction.** Number the rows and columns from 0. For columns j>0 put an edge at (i,j) exactly when j≤i+1. In column 0 use the input bit at row i. A matching can send row 0 only to column 0 or 1. Choosing 0 contributes the full Hessenberg count of one smaller order when the leading bit is enabled. Choosing 1 gives the smaller matrix with the remaining bits. This recurrence and the endpoint in order one give the entire interval, with an explicit bit mask for each count.
+
+**Consequence for graph pairs.** Every pair of catalogue graphs has a graph realizing the sum of its counts with at most L² bits in the catalogue encoding, where L is the pair's input length. A second bound applies to square output graphs with m+2 vertices on each side and at most (m+4)² bits, where m=⌊√L⌋⌈log₂(⌊√L⌋)⌉. For this estimate, a graph with nonzero count has equally sized parts of order at most ⌊√L⌋, and every matching is a function from one part to the other. The construction uses the numerical counts as inputs to the bit mask. Finding the output uniformly in polynomial time from two arbitrary adjacency matrices remains open.
+
+The executable small check enumerates every matching through order 8 on the construction and every background through order 4 for the upper bound. It uses transposes to enumerate first-row completions.
+
+## Sources and replay
+
+* D. D. Olesky, B. Shader and P. van den Driessche, [Permanents of Hessenberg (0,1)-matrices](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r70), Lemma 5.1 and the cofactor matrix in §5. Their first-column cofactor values give the powers of two in the construction.
+* The [problem desk](https://lefttosolve.com/p/mo-401706) records the verified unary graph from note 637572, the marked-row addition rule from note 635769, and the logarithmic-size DAG construction and unique-minor path interpretation in note 1601111.
+* From a configured formal-conjectures checkout at 9097e2f90e66d2f6244209cb1c07f7120d17ec53, run `python3 /path/to/this/supplement/verify.py /path/to/open-math-agents`. The script checks the catalogue and guard hashes, compiles the independent specifications and the proofs with Lean 4.33.1, and verifies all five axiom lists.

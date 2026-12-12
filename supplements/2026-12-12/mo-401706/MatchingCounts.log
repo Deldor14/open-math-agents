@@ -1,0 +1,10 @@
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+'MatchingBits.range_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingBits.one_column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingBits.column_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingBits.short_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingBits.compact_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+1 [1] attained 0 1
+2 [1, 1] attained 0 2
+3 [2, 1, 1] attained 0 4
+4 [4, 2, 1, 1] attained 0 8
+5 [8, 4, 2, 1, 1] attained 0 16
+6 [16, 8, 4, 2, 1, 1] attained 0 32
+7 [32, 16, 8, 4, 2, 1, 1] attained 0 64
+8 [64, 32, 16, 8, 4, 2, 1, 1] attained 0 128
+1 1 fixed backgrounds, sharp maximum 1
+2 4 fixed backgrounds, sharp maximum 2
+3 64 fixed backgrounds, sharp maximum 4
+4 4096 fixed backgrounds, sharp maximum 8
