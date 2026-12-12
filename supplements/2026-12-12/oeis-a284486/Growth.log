@@ -1,0 +1,12 @@
+Growth.lean:199:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Growth.lean:203:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMA guard: ok
+OMA guard: ok
+OMA guard: ok
+'A284486.prefix_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A284486.population_exceeds_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A284486.infinite_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
