@@ -1,0 +1,3 @@
+2 3 8 Boolean inputs, every coordinate order verified
+3 6 64 Boolean inputs, every coordinate order verified
+4 9 512 Boolean inputs, every coordinate order verified

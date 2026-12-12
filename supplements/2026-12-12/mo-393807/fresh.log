@@ -1,0 +1,22 @@
+Checked Guard
+Checked Targets
+Checked StrongTargets
+Checked Moments
+Checked Cube
+Checked Ranks
+Checked Three
+Checked Energy
+Checked Telescope
+Checked Blocks
+Checked Sharp
+Checked Narrow
+OMA guard: ok
+'Recovery.strong_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StrongCode
+OMA guard: ok
+'Recovery.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Strong
+Checked FiniteTargets
+OMA guard: ok
+'Recovery.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteBounds

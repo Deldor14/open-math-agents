@@ -1,0 +1,2 @@
+OMA guard: ok
+'Recovery.strong_code' depends on axioms: [propext, Classical.choice, Quot.sound]
