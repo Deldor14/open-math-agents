@@ -1,0 +1,69 @@
+{
+  "sources": {
+    "branch": "a332786-supercongruence-proofs-20261212",
+    "head": "ab4b15d83da7d09ea5ace021d1f9bee380f73f71",
+    "base": "e93d7e463cabbbcba85100c84e9da862436a019c",
+    "files": {
+      "proofs/oeis-a332786.R1.H1.R2.H1.lean": {
+        "blob": "dc1db8490099332d0677ddb0f3f13556227490f9",
+        "sha256": "e6918305a15601dab71aa2841e6eebc6ed6a495556486747b0a96ce64b303853",
+        "url": "https://github.com/Deldor14/open-math-agents/blob/ab4b15d83da7d09ea5ace021d1f9bee380f73f71/proofs/oeis-a332786.R1.H1.R2.H1.lean"
+      },
+      "proofs/oeis-a332786.R1.H2.R1.H1.lean": {
+        "blob": "aaa5855b7996f5b0243e52d4d4b79d4393e250c6",
+        "sha256": "cc42c783309349b0477da3146bfcd857f47ceada6c1a212c9312b70b5d4a8684",
+        "url": "https://github.com/Deldor14/open-math-agents/blob/ab4b15d83da7d09ea5ace021d1f9bee380f73f71/proofs/oeis-a332786.R1.H2.R1.H1.lean"
+      }
+    }
+  },
+  "prerequisites": {
+    "pr": 269317,
+    "state": "open",
+    "merged": false,
+    "head": "1006cdb6c66fd6a17dccd9049aae112c1083c606",
+    "inputs": {
+      "reductions/oeis-a332786.R1.H1.R2.lean": "128865b2f324f2053cea58236f2ad451110a5020",
+      "reductions/oeis-a332786.R1.H2.R1.lean": "43b41ad2e98e2600c22cd657af65bb72f90dd0fa",
+      "reductions/oeis-a332786.R1.lean": "4d4235856dfab3cfdccd97a886f352999271b1d9",
+      "statements/oeis-a332786.lean": "a74a291ffb94c1aeb8251524ccccd48b8a353490"
+    }
+  },
+  "official_verdicts": [
+    {
+      "file": "proofs/oeis-a332786.R1.H1.R2.H1.lean",
+      "type": "step",
+      "problem": "oeis-a332786.R1.H1.R2.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_oeis_a332786_R1_H1_R2",
+      "errors": [],
+      "target": "OMA.R_oeis_a332786_R1_H1_R2.H1",
+      "prerequisite": "reductions/oeis-a332786.R1.H1.R2.lean",
+      "needsReduction": "oeis-a332786.R1.H1.R2",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_35434.lean:54:31: warning: This simp argument is unused:\n  Nat.cast_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.choose_self, Nat.cast_succ] at *\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_35434.lean:85:0: warning: automatically included section variable(s) unused in theorem `A332786Lift.Deep.weaken`:\n  [Fact (Nat.Prime p)]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fact (Nat.Prime p)] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_35434.lean:98:0: warning: automatically included section variable(s) unused in theorem `A332786Lift.Deep.neg`:\n  [Fact (Nat.Prime p)]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fact (Nat.Prime p)] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_35434.lean:305:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:332:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:359:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:382:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:383:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:421:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:507:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:507:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:517:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:565:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:569:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:643:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:654:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:670:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35434.lean:676:2: warning: Try this: \n  letI\u0335\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_35434.lean:697:2: warning: Try this: \n  letI\u0335\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA guard: ok\nOMA_AUDIT_03512e8ef43b4480228acde6d75f7de7\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "file": "proofs/oeis-a332786.R1.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "oeis-a332786.R1.H2.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_oeis_a332786_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_oeis_a332786_R1_H2_R1.H1",
+      "prerequisite": "reductions/oeis-a332786.R1.H2.R1.lean",
+      "needsReduction": "oeis-a332786.R1.H2.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_35599.lean:54:31: warning: This simp argument is unused:\n  Nat.cast_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.choose_self, Nat.cast_succ] at *\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_35599.lean:85:0: warning: automatically included section variable(s) unused in theorem `A332786Lift.Deep.weaken`:\n  [Fact (Nat.Prime p)]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fact (Nat.Prime p)] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_35599.lean:98:0: warning: automatically included section variable(s) unused in theorem `A332786Lift.Deep.neg`:\n  [Fact (Nat.Prime p)]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fact (Nat.Prime p)] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_35599.lean:305:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:332:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:359:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:382:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:383:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:421:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:507:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:507:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:517:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:565:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:569:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:643:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:654:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:670:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_35599.lean:676:2: warning: Try this: \n  letI\u0335\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA guard: ok\nOMA_AUDIT_b506b9b2d2be829c3c5470c7087d0ca1\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
