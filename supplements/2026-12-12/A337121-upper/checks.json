@@ -1,0 +1,34 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "oma_statement_blob": "eb676fccbda13e9cc9d003362a7901b8720cb926",
+  "sha256": {
+    "GapFibers.lean": "47819fd866e58d019aa47e8dd1619ff2f16a1ad6f4463cb648b491e8f0a71624",
+    "DivisorMean.lean": "60db690eb4ede00bb8c09553a032f85dd7542273518d4298f289b13844687774",
+    "PointwiseCap.lean": "2e133d50676d94c0808e892347c90322577e5c5858ff80c861b400fc6ec02590",
+    "GapSieve.lean": "093edbd26a832fd1563ae29c78fd26261ce9e49f0be5db3afa1b7e87622ee0a6",
+    "SequenceCap.lean": "918f068d3fe19cf71d8ad7d05ab8230245be6cd1ebcfcffcd9a1d56147da31fd",
+    "README.md": "5d992728d82ecb33c4b47b88294b313f36037a5ddf2573b4a342e99c14d58f30",
+    "small.py": "02da7aea45961d7f36fd0b49aab19e1b752856c35d836b845d58ec48d86a5231"
+  },
+  "kernel_exit": 0,
+  "kernel_replay": [
+    "replaying SequenceCap",
+    "replaying GapSieve",
+    "replaying PointwiseCap",
+    "replaying DivisorMean",
+    "replaying GapFibers"
+  ],
+  "axioms": [
+    "'A337121Upper.pointwise_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.parameterize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.small_roots' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.large_roots' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.oeis_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Upper.oeis_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "analytic_bound": "written proof in README.md",
+  "formal_asymptotic": "A337121Upper.oeis_upper and A337121Upper.oeis_sublinear"
+}
