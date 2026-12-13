@@ -1,0 +1,4 @@
+OMA guard: ok
+'StarSum.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'StarSum.no_separated_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]

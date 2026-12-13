@@ -1,0 +1,3 @@
+2 3 271 variable-word lines checked, alternating path length 4
+3 3 817 variable-word lines checked, alternating path length 6
+4 3 1951 variable-word lines checked, alternating path length 8

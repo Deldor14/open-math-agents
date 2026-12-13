@@ -1,0 +1,20 @@
+Checked Guard
+Density.lean:599:5: warning: Ambiguous namespace `Subspace`: this `open` refers to all of `_root_.DensityHalesJewett.Subspace`, `_root_.Combinatorics.Subspace`, while `_root_.Subspace` is silently not opened because the `open` occurs inside `namespace DensityHalesJewett.Canonization`. Specify the namespace unambiguously, e.g. `_root_.DensityHalesJewett.Subspace`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Density.lean:865:5: warning: Ambiguous namespace `Subspace`: this `open` refers to all of `_root_.DensityHalesJewett.Subspace`, `_root_.Combinatorics.Subspace`, while `_root_.Subspace` is silently not opened because the `open` occurs inside `namespace DensityHalesJewett.GrahamRothschild`. Specify the namespace unambiguously, e.g. `_root_.DensityHalesJewett.Subspace`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+Checked Density
+Checked Targets
+Checked Energy
+Checked Shift
+OMA guard: ok
+'StarSum.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Grid
+Checked Paths
+OMA guard: ok
+'StarSum.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'StarSum.no_separated_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Refute
