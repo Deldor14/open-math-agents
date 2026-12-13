@@ -1,0 +1,20 @@
+Checked Guard
+Checked Targets
+Checked Coordinates
+Checked Mirror
+Checked Symmetry
+Checked Sites
+Checked Chamber
+Checked Gate
+Checked Cones
+OMA guard: ok
+'Caps.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'Caps.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Upper
+Checked ExactTarget
+Checked OMAReductions/R_mo_435078_R1
+Checked Lower
+OMA guard: ok
+'Caps.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ExactRadius

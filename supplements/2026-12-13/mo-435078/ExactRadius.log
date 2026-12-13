@@ -1,0 +1,2 @@
+OMA guard: ok
+'Caps.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
