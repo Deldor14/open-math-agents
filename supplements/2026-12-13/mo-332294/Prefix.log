@@ -1,0 +1,4 @@
+OMA guard: ok
+'Tiling.perTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'Tiling.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]

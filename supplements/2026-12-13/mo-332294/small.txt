@@ -1,0 +1,11 @@
+positions {9: (0, 0), 8: (9, 0), 15: (17, 0), 1: (9, 8), 7: (10, 8), 10: (0, 9), 4: (10, 15), 18: (14, 15), 14: (0, 19)}
+side 1 transfer 2 nonzero terms 10
+side 4 transfer 8 nonzero terms 16
+side 7 transfer 14 nonzero terms 16
+side 8 transfer 16 nonzero terms 16
+side 9 transfer 18 nonzero terms 18
+side 10 transfer 20 nonzero terms 20
+side 14 transfer 28 nonzero terms 28
+side 15 transfer 30 nonzero terms 30
+side 18 transfer 36 nonzero terms 36
+height levels [0, 8, 9, 15, 19] det 64 cap 70
