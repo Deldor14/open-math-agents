@@ -1,0 +1,43 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "ShiftMean",
+    "Neighbors",
+    "DyadicSum",
+    "DyadicBounds",
+    "WindowMean",
+    "LogCutoff",
+    "PrimeIndices",
+    "LocalIndices",
+    "SharpAverage"
+  ],
+  "replay": "LeanChecker.replayFromImports",
+  "audit": [
+    "'A337121Sieve.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.shifted_prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.large_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.large_average' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.far_index' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.small_average' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.average_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.sharp_prime_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'A337121Sieve.oeis_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "sha256": {
+    "Audit.lean": "987fc9ddfc070a5307a81615712376d05394550a1079956a85ebe353b4cef635",
+    "DyadicBounds.lean": "4bebc9baf2ebd2fbb5ede62d1147c9751acd948e6a9854aefe465fbac2542333",
+    "DyadicSum.lean": "da16560b146054e6c50b8cc9e61312fc855c086d90f28e72b371186a74b2d8d4",
+    "LocalIndices.lean": "f4e9376de8f7d570d77742e32766a5f1c5c4cd791c315a298a4cee6046238174",
+    "LogCutoff.lean": "9c04b529d35e38f797412dca1c3a537b20acd57fedc079473b2731545693b8d8",
+    "Neighbors.lean": "657e6fb18bf8ae82857f9e5a6ec392771d643e8e7e8536a1f320d90e0f2e7ab5",
+    "PrimeIndices.lean": "466930be17a251ffb220c3d53844236d3ef23f46dad0b0c2611952ca5f8d3625",
+    "README.md": "80fc654bbcd09583d4f724726907c8e4112b3148b14e72cffab4acb8d017f3ee",
+    "ReplayModule.lean": "f29297da0a101c8c7a5f2f798c139b7f4024b10f994f87e4e74716550231fc7e",
+    "SharpAverage.lean": "7ff76523fb272ad231ea3f43e41383932a95ec673952b7ad516d50016f580478",
+    "ShiftMean.lean": "00e6e9264b8cb4867b200bbd1955d7291fd1b01920aae3603905b739a918a510",
+    "WindowMean.lean": "f46578c965ae8df84abf931e5b91f8b425003d79e9202bd8983f55cacde75432",
+    "test_small.py": "dce24a0af869ada5001c3e976c8938dabef0f796d5b369d3aa9b8374760fb986"
+  }
+}
