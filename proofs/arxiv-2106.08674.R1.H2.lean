@@ -1,430 +1,359 @@
 import OMAReductions.R_arxiv_2106_08674_R1
+import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Int.Interval
+import Mathlib.MeasureTheory.Measure.Real
 
--- Credit: @zy32tang
-/- An elementary Peierls argument for one-independent percolation.
+namespace Lattice
+open OMA.S_arxiv_2106_08674 SimpleGraph MeasureTheory ProbabilityTheory Filter Set
+open scoped Classical ENNReal
+abbrev Site := ℤ × ℤ
+abbrev line := SimpleGraph.fromRel (fun i j : ℤ => j = i + 1)
+abbrev L := line □ line
+abbrev Ω := Configuration L
+def close (x y : Site) : Prop :=
+  x.1 ≤ y.1 + 1 ∧ y.1 ≤ x.1 + 1 ∧ x.2 ≤ y.2 + 1 ∧ y.2 ≤ x.2 + 1
+def dest (x : Site) (b : Bool) : Site :=
+  if b then (x.1,x.2+1) else (x.1+1,x.2)
+def edge (x : Site) (b : Bool) : L.edgeSet :=
+  ⟨s(x,dest x b), by
+    rw [mem_edgeSet]
+    cases b <;> simp [dest,L,line,boxProd_adj]⟩
+def bad (ω : Ω) (x : Site) := ∃ b, ω (edge x b) = false
+abbrev D := Fin 5 × Fin 5
+def nextSite (x : Site) (d : D) : Site :=
+  (x.1 + d.1.val - 2, x.2 + d.2.val - 2)
 
-   If all open components were finite, the union of those meeting a
-   horizontal segment would be finite. A signed crossing count, constant
-   from row to row, forces a closed dual route from the right ray to the
-   negative half of the axis. A shortest such route supplies a simple path.
+/-- Sample separated bad sites along a chain, discarding the whole unit neighbourhood after each sample. -/
+def trial (S : Set Site) (x : Site) : ℕ → Set Ω
+  | 0 => univ
+  | n+1 => if x ∈ S then {ω | bad ω x} ∩
+      ⋃ d : D, trial {y ∈ S | ¬ close x y} (nextSite x d) n else ∅
 
-   Of m crossed edges on this path at least m/9 can be selected with
-   disjoint endpoints, by coloring the source faces modulo three. This
-   leaves a summable union bound over direction words at q = 1 - 8⁻⁹.
-   The argument needs no invariance or ergodicity of the probability law. -/
+theorem mbad (x : Site) : MeasurableSet {ω | bad ω x} := by
+  have eq : {ω | bad ω x} = ⋃ b, {ω : Ω | ω (edge x b) = false} := by
+    ext; simp [bad]
+  rw [eq]
+  exact MeasurableSet.iUnion fun b =>
+    (show Measurable (fun ω : Ω => ω (edge x b)) from measurable_pi_apply _)
+      (measurableSet_singleton false)
 
-open OMA.S_arxiv_2106_08674 SimpleGraph MeasureTheory ProbabilityTheory Filter
-open scoped Classical
-
-namespace SquareDual
-
-abbrev Pt := ℤ × ℤ
-
-def gridLine : SimpleGraph ℤ := SimpleGraph.fromRel fun i j => j = i + 1
-def grid := gridLine □ gridLine
-
-def horiz (x y : ℤ) : grid.edgeSet :=
-  ⟨s((x,y), (x+1,y)), by
-    rw [SimpleGraph.mem_edgeSet, grid, boxProd_adj_left, gridLine, fromRel_adj]
-    exact ⟨by omega, Or.inl rfl⟩⟩
-
-def vert (x y : ℤ) : grid.edgeSet :=
-  ⟨s((x,y), (x,y+1)), by
-    rw [SimpleGraph.mem_edgeSet, grid, boxProd_adj_right, gridLine, fromRel_adj]
-    exact ⟨by omega, Or.inl rfl⟩⟩
-
-/-- Number the moves east, west, north and south. -/
-def move (z : Pt) (d : Fin 4) : Pt :=
-  if d = 0 then (z.1+1,z.2) else if d = 1 then (z.1-1,z.2)
-  else if d = 2 then (z.1,z.2+1) else (z.1,z.2-1)
-
-def crossed (z : Pt) (d : Fin 4) : grid.edgeSet :=
-  if d = 0 then vert (z.1+1) z.2 else if d = 1 then vert z.1 z.2
-  else if d = 2 then horiz z.1 (z.2+1) else horiz z.1 z.2
-
-def shut (ω : Configuration grid) (z : Pt) (d : Fin 4) := ω (crossed z d) = false
-
-def route (ω : Configuration grid) : Pt → Pt → Prop :=
-  Relation.ReflTransGen (fun x y => ∃ d, shut ω x d ∧ move x d = y)
-
-theorem slow_move (z : Pt) (d : Fin 4) : z.1 ≤ (move z d).1 + 1 := by
-  unfold move
-  split_ifs <;> dsimp <;> omega
-
-private theorem corner (z : Pt) (d : Fin 4) (v : Pt) (h : v ∈ (crossed z d : Sym2 Pt)) :
-    z.1 ≤ v.1 ∧ v.1 ≤ z.1+1 ∧ z.2 ≤ v.2 ∧ v.2 ≤ z.2+1 := by
-  unfold crossed at h
-  split_ifs at h <;> simp only [horiz,vert,Sym2.mem_iff] at h <;>
-    rcases h with rfl | rfl <;> dsimp <;> omega
-
-private def shade (z : Pt) : Fin 3 × Fin 3 :=
-  (⟨(z.1 % 3).toNat,by omega⟩, ⟨(z.2 % 3).toNat,by omega⟩)
-
-private theorem disjoint_crossings {z w : Pt} (ne : z ≠ w) (same : shade z = shade w)
-    (d e : Fin 4) (v : Pt) (h : v ∈ (crossed z d : Sym2 Pt)) :
-    v ∉ (crossed w e : Sym2 Pt) := by
-  intro g
-  have hz := corner z d v h
-  have hw := corner w e v g
-  have ex := congrArg (fun b : Fin 3 × Fin 3 => b.1.val) same
-  have ey := congrArg (fun b : Fin 3 × Fin 3 => b.2.val) same
-  dsimp [shade] at ex ey
-  exact ne (Prod.ext (by omega) (by omega))
-
-private theorem pack_crossings {m : ℕ} (v : Fin m → Pt) (d : Fin m → Fin 4)
-    (inj : Function.Injective v) :
-    ∃ S : Finset (Fin m), m ≤ 9 * S.card ∧
-      ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ p : Pt,
-        p ∈ (crossed (v i) (d i) : Sym2 Pt) → p ∉ (crossed (v j) (d j) : Sym2 Pt) := by
-  let F (c : Fin 3 × Fin 3) := Finset.univ.filter (fun i => shade (v i) = c)
-  have sizes : m = ∑ c, (F c).card := by
-    simpa [F] using (Finset.card_eq_sum_card_fiberwise
-      (s := (Finset.univ : Finset (Fin m))) (t := Finset.univ)
-      (f := fun i => shade (v i)) (fun _ _ => Finset.mem_univ _))
-  obtain ⟨c,_,best⟩ := Finset.univ.exists_max_image (fun c => (F c).card) Finset.univ_nonempty
-  refine ⟨F c, ?_, ?_⟩
-  · calc
-      m = ∑ a, (F a).card := sizes
-      _ ≤ ∑ _ : Fin 3 × Fin 3, (F c).card := Finset.sum_le_sum best
-      _ = _ := by simp
-  · intro i hi j hj ne
-    exact disjoint_crossings (inj.ne ne)
-      ((Finset.mem_filter.mp hi).2.trans (Finset.mem_filter.mp hj).2.symm) _ _
-
-open Finset
-open scoped Classical
-
-theorem flux_cross (N : ℕ) (U : Finset (ℤ × ℤ)) (C : ℤ × ℤ → Prop)
-    (base : ∀ i : ℤ, 0 ≤ i → i ≤ (N : ℤ) → (i, 0) ∈ U)
-    (right : ∀ i : ℤ, (N : ℤ) ≤ i → C (i, 0))
-    (hor : ∀ x y : ℤ, (¬ ((x, y) ∈ U ↔ (x+1, y) ∈ U)) → (C (x, y) ↔ C (x, y-1)))
-    (ver : ∀ x y : ℤ, (¬ ((x, y) ∈ U ↔ (x, y+1) ∈ U)) → (C (x, y) ↔ C (x-1, y))) :
-    ∃ x : ℤ, x < 0 ∧ C (x, 0) := by
-  let u (x y : ℤ) : ℤ := if (x, y) ∈ U then 1 else 0
-  let c (x y : ℤ) : ℤ := if C (x, y) then 1 else 0
-  let H (x y : ℤ) := (u (x+1) y - u x y) * c x y
-  let V (x y : ℤ) := (u x (y+1) - u x y) * c x y
-  -- A nonzero difference allows us to use either of the two adjacent faces.
-  have balance (x y : ℤ) : H x (y+1) - H x y = V (x+1) y - V x y := by
-    have top : H x (y+1) = (u (x+1) (y+1) - u x (y+1)) * c x y := by
-      by_cases same : (x, y+1) ∈ U ↔ (x+1, y+1) ∈ U
-      · simp only [H, u, same, sub_self, zero_mul]
-      · have cross : C (x, y+1) ↔ C (x, y) := by simpa using hor x (y+1) same
-        simp only [H, c, cross]
-    have side : V (x+1) y = (u (x+1) (y+1) - u (x+1) y) * c x y := by
-      by_cases same : (x+1, y) ∈ U ↔ (x+1, y+1) ∈ U
-      · simp only [V, u, same, sub_self, zero_mul]
-      · have cross : C (x+1, y) ↔ C (x, y) := by simpa using ver (x+1) y same
-        simp only [V, c, cross]
-    rw [top, side]
-    unfold H V
-    ring
-  let B := U.sup (fun p => p.1.natAbs + p.2.natAbs) + 1
-  have bp : 0 < B := Nat.succ_pos _
-  have outside (x y : ℤ) (h : x ≤ -(B : ℤ) ∨ (B : ℤ) ≤ x ∨ (B : ℤ) ≤ y) :
-      u x y = 0 := by
-    apply if_neg
-    intro mem
-    have lt : x.natAbs + y.natAbs < B :=
-      Nat.lt_succ_of_le (le_sup (f := fun p : ℤ × ℤ => p.1.natAbs + p.2.natAbs) mem)
-    omega
-  let X (i : ℕ) : ℤ := (i : ℤ) - B
-  have next (i : ℕ) : X (i+1) = X i + 1 := by unfold X; omega
-  have lo : X 0 = -(B : ℤ) := by simp [X]
-  have hi : X (2*B) = (B : ℤ) := by unfold X; omega
-  let row (y : ℤ) := ∑ i ∈ range (2*B), H (X i) y
-  have step (y : ℤ) : row (y+1) = row y := by
-    apply sub_eq_zero.mp
-    calc
-      _ = ∑ i ∈ range (2*B), (V (X (i+1)) y - V (X i) y) := by
-        unfold row
-        rw [← sum_sub_distrib]
-        refine sum_congr rfl fun i _ => ?_
-        rw [next, balance]
-      _ = V (X (2*B)) y - V (X 0) y := sum_range_sub (fun i => V (X i) y) (2*B)
-      _ = 0 := by
-        rw [lo, hi]
-        unfold V
-        rw [outside B (y+1) (by omega), outside B y (by omega),
-          outside (-(B : ℤ)) (y+1) (by omega), outside (-(B : ℤ)) y (by omega)]
-        ring
-  have constant (n : ℕ) : row n = row 0 := by
-    induction n with
-    | zero => simp
-    | succ n ih => rw [Nat.cast_succ, step, ih]
-  have clear : row 0 = 0 := by
-    rw [← constant B]
-    refine sum_eq_zero fun i _ => ?_
-    unfold H
-    rw [outside (X i + 1) B (by omega), outside (X i) B (by omega), sub_self, zero_mul]
-  -- If no negative face is marked, the row at zero telescopes from one to zero.
-  by_contra! no
-  let g (x : ℤ) := if x < 0 then (1 : ℤ) else u x 0
-  have first (x : ℤ) (hx : x ≤ N) : g x = 1 := by
-    unfold g
+theorem mtrial (n : ℕ) (S : Set Site) (x : Site) : MeasurableSet (trial S x n) := by
+  induction n generalizing S x with
+  | zero => simp [trial]
+  | succ n ih =>
+    rw [trial]
     split
-    · rfl
-    · exact if_pos (base x (by omega) hx)
-  have diff (x : ℤ) : H x 0 = g (x+1) - g x := by
-    by_cases h : (N : ℤ) ≤ x
-    · simp [H, c, g, right x h, show ¬ x < 0 by omega, show ¬ x + 1 < 0 by omega]
-    rw [first (x+1) (by omega), first x (by omega), sub_self]
-    by_cases neg : x < 0
-    · simp [H, c, no x neg]
-    · simp [H, u, base x (by omega) (by omega), base (x+1) (by omega) (by omega)]
-  have nonzero : row 0 = -1 := by
-    calc
-      _ = ∑ i ∈ range (2*B), (g (X (i+1)) - g (X i)) := by
-        refine sum_congr rfl fun i _ => ?_
-        rw [diff, next]
-      _ = g (X (2*B)) - g (X 0) := sum_range_sub (fun i => g (X i)) (2*B)
-      _ = -1 := by
-        rw [hi, lo, first (-(B : ℤ)) (by omega)]
-        simp [g, outside B 0 (by omega)]
+    · exact (mbad x).inter (MeasurableSet.iUnion (fun _ => ih _ _))
+    · exact MeasurableSet.empty
+
+def supp (S : Set Site) : Set L.edgeSet := {e | ∃ x ∈ S, ∃ b, edge x b = e}
+
+theorem agrees {ω η : Ω} (n : ℕ) (S : Set Site) (x : Site)
+    (eq : ∀ i ∈ supp S, ω i = η i) : ω ∈ trial S x n ↔ η ∈ trial S x n := by
+  induction n generalizing S x with
+  | zero => simp [trial]
+  | succ n ih =>
+    rw [trial]
+    split
+    next hx =>
+      have h : bad ω x ↔ bad η x := by
+        unfold bad
+        apply exists_congr
+        intro b
+        rw [eq _ ⟨x,hx,b,rfl⟩]
+      simp only [mem_inter_iff,mem_ofPred_eq,mem_iUnion,h]
+      refine and_congr_right (fun _ => exists_congr (fun d => ih _ _ ?_))
+      rintro _ ⟨u,hu,b,rfl⟩
+      exact eq _ ⟨u,hu.1,b,rfl⟩
+    · simp
+
+theorem product {μ : Measure Ω} (ind : oneIndependent L μ) (x : Site)
+    (T : Set Site) (far : ∀ y ∈ T, ¬ close x y) (B : Set Ω)
+    (mb : MeasurableSet B)
+    (hb : ∀ ω η : Ω, (∀ i ∈ supp T, ω i = η i) → (ω ∈ B ↔ η ∈ B)) :
+    μ.real ({ω | bad ω x} ∩ B) = μ.real {ω | bad ω x} * μ.real B := by
+  have sep : ∀ e ∈ supp {x}, ∀ f ∈ supp T, ∀ v : Site,
+      v ∈ (e : Sym2 Site) → v ∉ (f : Sym2 Site) := by
+    rintro _ ⟨z,hz,b,rfl⟩ _ ⟨y,hy,c,rfl⟩ v a d
+    obtain rfl : z = x := hz
+    apply far y hy
+    simp only [edge,Sym2.mem_iff] at a d
+    rcases a with rfl|rfl <;> cases b <;> cases c <;> rcases d with d|d <;>
+      (have d1 := congrArg Prod.fst d; have d2 := congrArg Prod.snd d; (try simp [dest] at d1 d2); unfold close; omega)
+  let fill := fun (S : Set Site) (z : supp S → Bool) (i : L.edgeSet) =>
+    if h : i ∈ supp S then z ⟨i,h⟩ else false
+  have mf (S) : Measurable (fill S) := by
+    apply measurable_pi_lambda
+    intro i
+    by_cases h : i ∈ supp S
+    · simpa only [fill,dif_pos h] using
+        (show Measurable (fun z : supp S → Bool => z ⟨i,h⟩) from measurable_pi_apply _)
+    · simp only [fill,dif_neg h]
+      exact measurable_const
+  let R := fun (S : Set Site) (ω : Ω) (e : supp S) => ω e.val
+  have h := (ind _ _ sep).comp (mf {x}) (mf T)
+  have f (S : Set Site) (ω : Ω) (i) (hi : i ∈ supp S) :
+      fill S (R S ω) i = ω i := by simp [fill,hi,R]
+  have aa : (fill {x} ∘ R {x}) ⁻¹' {ω | bad ω x} = {ω | bad ω x} := by
+    ext ω
+    change bad (fill {x} (R {x} ω)) x ↔ bad ω x
+    exact exists_congr (fun b => by rw [f {x} ω _ ⟨x,rfl,b,rfl⟩])
+  have bb : (fill T ∘ R T) ⁻¹' B = B := by
+    ext ω
+    exact hb _ _ (f T ω)
+  have he := h.measure_inter_preimage_eq_mul _ _ (mbad x) mb
+  change μ (((fill {x} ∘ R {x}) ⁻¹' {ω | bad ω x}) ∩ (fill T ∘ R T) ⁻¹' B) =
+    μ ((fill {x} ∘ R {x}) ⁻¹' {ω | bad ω x}) * μ ((fill T ∘ R T) ⁻¹' B) at he
+  rw [aa,bb] at he
+  simp only [measureReal_def,he,ENNReal.toReal_mul]
+
+theorem estimate (μ : Measure Ω) [IsProbabilityMeasure μ] (ind : oneIndependent L μ)
+    (m : ∀ e : L.edgeSet, 99/100 ≤ (μ {ω | ω e = true}).toReal)
+    (n : ℕ) (S : Set Site) (x : Site) : μ.real (trial S x n) ≤ (1/2:ℝ)^n := by
+  induction n generalizing S x with
+  | zero => simp [trial,measureReal_def]
+  | succ n ih =>
+    rw [trial]
+    by_cases h : x ∈ S
+    · rw [if_pos h]
+      let T := {y ∈ S | ¬ close x y}
+      let B := ⋃ d : D, trial T (nextSite x d) n
+      have hb : ∀ ω η : Ω, (∀ i ∈ supp T, ω i = η i) → (ω ∈ B ↔ η ∈ B) := by
+        intro ω η eq
+        simp only [B,mem_iUnion]
+        exact exists_congr fun d => agrees n T (nextSite x d) eq
+      rw [product ind x T (fun _ hy => hy.2) B (MeasurableSet.iUnion (fun _ => mtrial ..)) hb]
+      have sm (b : Bool) : μ.real {ω | ω (edge x b) = false} ≤ 1/100 := by
+        have me : MeasurableSet {ω : Ω | ω (edge x b) = true} :=
+          (show Measurable (fun ω : Ω => ω (edge x b)) from measurable_pi_apply _)
+            (measurableSet_singleton true)
+        have eq : {ω : Ω | ω (edge x b) = false} = {ω | ω (edge x b) = true}ᶜ := by
+          ext ω
+          simp
+        rw [eq,measureReal_compl me,measureReal_def,measure_univ,ENNReal.toReal_one,measureReal_def]
+        linarith [m (edge x b)]
+      have bdx : μ.real {ω | bad ω x} ≤ 1/50 := by
+        have eq : {ω | bad ω x} = {ω : Ω | ω (edge x false) = false} ∪
+            {ω | ω (edge x true) = false} := by ext; simp [bad]
+        rw [eq]
+        refine le_trans (measureReal_union_le ..) ?_
+        linarith [sm true,sm false]
+      have bdb : μ.real B ≤ 25 * (1/2:ℝ)^n := by
+        refine le_trans (measureReal_iUnion_fintype_le _) ?_
+        refine le_trans (Finset.sum_le_sum (fun d _ => ih T (nextSite x d))) ?_
+        simp [D]
+      exact (mul_le_mul bdx bdb measureReal_nonneg (by norm_num)).trans (by rw [pow_succ]; linarith)
+    · rw [if_neg h]
+      simp only [measureReal_empty]
+      positivity
+
+inductive Chain (ω : Ω) (S : Set Site) : Site → Prop
+  | neg {x} : x ∈ S → bad ω x → x.1 < 0 → Chain ω S x
+  | step {x y} : x ∈ S → bad ω x → close x y → Chain ω S y → Chain ω S x
+
+theorem jump {x y z : Site} (h : close x y) (g : close y z) :
+    ∃ d : D, nextSite x d = z := by
+  unfold close at h g
+  refine ⟨(⟨(z.1-x.1+2).toNat,by omega⟩,⟨(z.2-x.2+2).toNat,by omega⟩),?_⟩
+  apply Prod.ext <;> simp only [nextSite] <;> omega
+
+theorem departure {ω : Ω} {S : Set Site} {x : Site} (xp : 2 ≤ x.1)
+    {z : Site} (h : Chain ω S z) :
+    let T := {y ∈ S | ¬ close x y}
+    (∃ d : D, Chain ω T (nextSite x d)) ∨ (¬ close x z ∧ Chain ω T z) := by
+  dsimp only
+  induction h with
+  | @neg z hs hb hn =>
+    have h : ¬ close x z := by unfold close;omega
+    exact Or.inr ⟨h,.neg ⟨hs,h⟩ hb hn⟩
+  | @step z y hs hb ne hy ih =>
+    rcases ih with ok | ⟨far,h⟩
+    · exact Or.inl ok
+    by_cases c : close x z
+    · obtain ⟨d,rfl⟩ := jump c ne
+      exact Or.inl ⟨d,h⟩
+    · exact Or.inr ⟨c,.step ⟨hs,c⟩ hb ne h⟩
+
+theorem trial_of_chain {ω : Ω} (n : ℕ) {S : Set Site} {x : Site}
+    (h : Chain ω S x) (xp : 2 * (n:ℤ) ≤ x.1) : ω ∈ trial S x n := by
+  induction n generalizing S x with
+  | zero => simp [trial]
+  | succ n ih =>
+    have hx : x ∈ S ∧ bad ω x := by cases h <;> exact ⟨by assumption,by assumption⟩
+    rw [trial,if_pos hx.1]
+    have c := departure (x := x) (by omega) h
+    obtain ⟨d,hd⟩ := c.resolve_right (fun g => g.1 (by unfold close;omega))
+    exact ⟨hx.2,mem_iUnion.mpr ⟨d,ih hd (by simp only [nextSite];omega)⟩⟩
+
+theorem eventually_clear (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ind : oneIndependent L μ) (m : ∀ e : L.edgeSet, 99/100 ≤ (μ {ω | ω e = true}).toReal) :
+    ∀ᵐ ω ∂μ, ∃ N : ℕ, ∀ x : ℤ, 2 * (N:ℤ) ≤ x → ¬ Chain ω univ (x,0) := by
+  let E := fun n : ℕ => trial univ (2*n,0) n ∪ trial univ (2*n+1,0) n
+  have sm (n : ℕ) : μ (E n) ≤ ENNReal.ofReal (2*(1/2:ℝ)^n) := by
+    have bd : μ.real (E n) ≤ 2*(1/2:ℝ)^n := by
+      refine (measureReal_union_le ..).trans ?_
+      linarith [estimate μ ind m n univ (2*n,0),estimate μ ind m n univ (2*n+1,0)]
+    simpa [measureReal_def,ENNReal.ofReal_toReal,measure_ne_top] using ENNReal.ofReal_le_ofReal bd
+  have ts : Summable (fun n : ℕ => 2 * (1/2:ℝ)^n) :=
+    (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_left _
+  have fin : ∑' n, μ (E n) ≠ ∞ := by
+    apply ne_of_lt
+    refine lt_of_le_of_lt (ENNReal.tsum_le_tsum sm) ?_
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) ts]
+    exact ENNReal.ofReal_lt_top
+  filter_upwards [ae_eventually_notMem fin] with ω h
+  obtain ⟨N,hN⟩ := eventually_atTop.1 h
+  refine ⟨N,?_⟩
+  intro x hx c
+  let n := x.toNat / 2
+  have e : x = 2*(n:ℤ) ∨ x = 2*(n:ℤ)+1 := by unfold n;omega
+  have tr := trial_of_chain n c (by simp only;omega)
+  apply hN n (by unfold n;omega)
+  rcases e with e|e
+  · exact Or.inl (by rw [← e];exact tr)
+  · exact Or.inr (by rw [← e];exact tr)
+
+theorem tel (f : ℤ → ℤ) (a : ℤ) (n : ℕ) :
+    (∑ i ∈ Finset.range n, (f (a+i) - f (a+i+1))) = f a - f (a+n) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,ih,Nat.cast_succ,← add_assoc a]
+    omega
+
+noncomputable def cut (ω : Ω) (f : Site → ℤ) (x : Site) (b : Bool) : ℤ :=
+  if Chain ω univ x then f x - f (dest x b) else 0
+
+/-- Truncating the gradient to bad sites connected to the left half-plane preserves zero circulation on each unit square. -/
+theorem square {ω : Ω} {f : Site → ℤ}
+    (sealed : ∀ x b, f x ≠ f (dest x b) → bad ω x) (i j : ℤ) :
+    cut ω f (i,j) false - cut ω f (i,j+1) false =
+      cut ω f (i,j) true - cut ω f (i+1,j) true := by
+  let S : Set Site := {(i,j),(i+1,j),(i,j+1)}
+  let P := ∃ x ∈ S, Chain ω univ x
+  have eq (x) (hx : x ∈ S) (b) :
+      cut ω f x b = if P then f x - f (dest x b) else 0 := by
+    unfold cut
+    by_cases h : P
+    · rw [if_pos h]
+      by_cases d : f x = f (dest x b)
+      · simp [d]
+      obtain ⟨y,hy,c⟩ := h
+      have ne : close x y := by
+        simp only [S,mem_insert_iff,mem_singleton_iff] at hx hy
+        rcases hx with rfl|rfl|rfl <;> rcases hy with rfl|rfl|rfl <;>
+          unfold close <;> omega
+      exact if_pos (.step (mem_univ _) (sealed x b d) ne c)
+    · rw [if_neg h,if_neg (show ¬ Chain ω univ x from fun hh => h ⟨x,hx,hh⟩)]
+  rw [eq _ (by simp [S]),eq _ (by simp [S]),eq _ (by simp [S]),eq _ (by simp [S])]
+  by_cases h : P <;> simp [h,dest]
   omega
 
-/-- A finite union of open components covers the chosen segment.
-    Every dual step crossing its boundary uses a closed edge. -/
-private theorem long_route (ω : Configuration grid)
-    (fin : ∀ v : Pt, {w | (openGraph grid ω).Reachable v w}.Finite) (N : ℕ) :
-    ∃ m : ℕ, N ≤ m ∧ ∃ z : Pt, z.1 < 0 ∧ route ω (m,0) z := by
-  let R (i : ℕ) := {w | (openGraph grid ω).Reachable ((i:ℤ),0) w}
-  have finite : (⋃ i ∈ Finset.range (N+1), R i).Finite :=
-    (Finset.range (N+1)).finite_toSet.biUnion (fun i _ => fin _)
-  let U := finite.toFinset
-  have mem (z : Pt) : z ∈ U ↔ ∃ i : ℕ, i ≤ N ∧
-      (openGraph grid ω).Reachable ((i:ℤ),0) z := by
-    simp [U, R]
-  have base (i : ℤ) (hi : 0 ≤ i) (h : i ≤ N) : (i,0) ∈ U := by
-    apply (mem _).mpr
-    refine ⟨i.toNat,by omega,?_⟩
-    rw [Int.toNat_of_nonneg hi]
-  have boundary (v w : Pt) (e : grid.edgeSet) (eq : e.val = s(v,w))
-      (cut : ¬ (v ∈ U ↔ w ∈ U)) : ω e = false := by
-    by_contra bad
-    have on : ω e = true := Bool.eq_true_of_not_eq_false bad
-    have adj : (openGraph grid ω).Adj v w :=
-      (fromEdgeSet_adj _).mpr ⟨⟨e,on,eq⟩, ((grid.mem_edgeSet).mp (eq ▸ e.property)).ne⟩
-    apply cut
-    rw [mem,mem]
-    exact ⟨fun ⟨i,hi,h⟩ => ⟨i,hi,h.trans adj.reachable⟩,
-      fun ⟨i,hi,h⟩ => ⟨i,hi,h.trans adj.symm.reachable⟩⟩
-  let C (z : Pt) := ∃ m : ℕ, N ≤ m ∧ route ω (m,0) z
-  have right (i : ℤ) (h : (N:ℤ) ≤ i) : C (i,0) := by
-    refine ⟨i.toNat,by omega,?_⟩
-    rw [Int.toNat_of_nonneg (by omega)]
-    exact Relation.ReflTransGen.refl
-  have next {a b : Pt} (d : Fin 4) (h : shut ω a d) (k : move a d = b) :
-      C a → C b := by
-    rintro ⟨m,hm,hreach⟩
-    exact ⟨m,hm,Relation.ReflTransGen.tail hreach ⟨d,h,k⟩⟩
-  have hor (x y : ℤ) (cut : ¬ ((x,y) ∈ U ↔ (x+1,y) ∈ U)) :
-      C (x,y) ↔ C (x,y-1) := by
-    have closed := boundary _ _ (horiz x y) rfl cut
-    refine ⟨next 3 closed rfl, next 2 ?_ ?_⟩
-    · simpa [shut,crossed] using closed
-    · simp [move]
-  have ver (x y : ℤ) (cut : ¬ ((x,y) ∈ U ↔ (x,y+1) ∈ U)) :
-      C (x,y) ↔ C (x-1,y) := by
-    have closed := boundary _ _ (vert x y) rfl cut
-    refine ⟨next 1 closed rfl, next 0 ?_ ?_⟩
-    · simpa [shut,crossed] using closed
-    · simp [move]
-  obtain ⟨x,hx,m,hm,r⟩ := flux_cross N U C base right hor ver
-  exact ⟨m,hm,(x,0),hx,r⟩
+/-- The truncated horizontal sum is constant by rows, but would be minus one at row zero and zero above the finite cluster. -/
+theorem blocked {ω : Ω} {N : ℕ} (clear : ∀ x : ℤ, 2 * (N:ℤ) ≤ x → ¬ Chain ω univ (x,0))
+    (f : Site → ℤ) (sealed : ∀ x b, f x ≠ f (dest x b) → bad ω x)
+    (base : ∀ x : ℤ, 0 ≤ x → x ≤ 2*(N:ℤ) → f (x,0) = 1)
+    (B : ℕ) (bp : 0 < B)
+    (outside : ∀ x : Site, x.1 ≤ -(B:ℤ) ∨ (B:ℤ) ≤ x.1 ∨ (B:ℤ) ≤ x.2 → f x = 0) : False := by
+  let a := -(B:ℤ)
+  let n := 2*B
+  have en : a + n = (B:ℤ) := by unfold a n;omega
+  let R := fun j : ℤ => ∑ i ∈ Finset.range n, cut ω f (a+i,j) false
+  have const (j : ℤ) : R j = R (j+1) := by
+    apply sub_eq_zero.mp
+    unfold R
+    rw [← Finset.sum_sub_distrib]
+    simp_rw [square sealed]
+    have h := tel (fun x => cut ω f (x,j) true) a n
+    rw [en] at h
+    refine h.trans ?_
+    have l : cut ω f (a,j) true = 0 := by
+      unfold cut
+      simp [dest,outside (a,j) (Or.inl le_rfl),outside (a,j+1) (Or.inl le_rfl)]
+    have r : cut ω f (B,j) true = 0 := by
+      unfold cut
+      simp [dest,outside (B,j) (Or.inr (Or.inl le_rfl)),outside (B,j+1) (Or.inr (Or.inl le_rfl))]
+    rw [l,r,sub_self]
+  have same (j : ℕ) : R 0 = R (j:ℤ) := by
+    induction j with
+    | zero => simp
+    | succ k ih => rw [Nat.cast_succ];exact ih.trans (const _)
+  have last : R B = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
+    unfold cut
+    simp [dest,outside (a+i,B) (Or.inr (Or.inr le_rfl)),
+      outside (a+i+1,B) (Or.inr (Or.inr le_rfl))]
+  let g := fun x : ℤ => if x < 0 then f (x,0) else 1
+  have start (x : ℤ) : cut ω f (x,0) false = g x - g (x+1) := by
+    by_cases h : x < 0
+    · have eq : g (x+1) = f (x+1,0) := by
+        unfold g
+        split
+        · rfl
+        · exact (base _ (by omega) (by omega)).symm
+      rw [eq,show g x = f (x,0) from if_pos h]
+      by_cases d : f (x,0) = f (x+1,0)
+      · simp [cut,dest,d]
+      · have hb := sealed (x,0) false d
+        exact if_pos (Chain.neg (mem_univ _) hb h)
+    · have g1 : g x = 1 := if_neg h
+      have g2 : g (x+1) = 1 := if_neg (by omega)
+      rw [g1,g2,sub_self]
+      by_cases hx : 2*(N:ℤ) ≤ x
+      · exact if_neg (clear x hx)
+      · simp [cut,dest,base x (by omega) (by omega),base (x+1) (by omega) (by omega)]
+  have first : R 0 = -1 := by
+    unfold R
+    simp_rw [start]
+    rw [tel g a n,en]
+    have ha : a < 0 := by unfold a;omega
+    simp [g,ha,outside (a,0) (Or.inl le_rfl)]
+  have := same B
+  omega
 
-def cursor (step : (ℤ × ℤ) → Fin 4 → (ℤ × ℤ)) (x : ℤ × ℤ) {m : ℕ}
-    (w : Fin m → Fin 4) : ℕ → ℤ × ℤ
-  | 0 => x
-  | n + 1 => if h : n < m then step (cursor step x w n) (w ⟨n, h⟩) else x
+theorem existence {ω : Ω} {N : ℕ} (clear : ∀ x : ℤ, 2 * (N:ℤ) ≤ x → ¬ Chain ω univ (x,0)) :
+    ∃ v, {w | (openGraph L ω).Reachable v w}.Infinite := by
+  by_contra! h
+  let G := openGraph L ω
+  let J := Set.Icc (0:ℤ) (2*N)
+  let U := ⋃ i ∈ J, {y | G.Reachable (i,0) y}
+  have fin : U.Finite := (Set.finite_Icc ..).biUnion (fun i _ => h (i,0))
+  let size := fun x : Site => x.1.natAbs + x.2.natAbs
+  obtain ⟨B,hB⟩ := (fin.image size).bddAbove
+  let f := fun x => if x ∈ U then (1:ℤ) else 0
+  have sealed (x b) (d : f x ≠ f (dest x b)) : bad ω x := by
+    refine ⟨b,?_⟩
+    by_contra! a
+    have e : ω (edge x b) = true := by simpa using a
+    have adj : G.Adj x (dest x b) :=
+      (fromEdgeSet_adj _).mpr ⟨⟨edge x b,e,rfl⟩,(L.mem_edgeSet.mp (edge x b).property).ne⟩
+    have iff : x ∈ U ↔ dest x b ∈ U := by
+      simp only [U,mem_iUnion,mem_ofPred_eq]
+      constructor
+      · rintro ⟨i,hi,hr⟩
+        exact ⟨i,hi,hr.trans adj.reachable⟩
+      · rintro ⟨i,hi,hr⟩
+        exact ⟨i,hi,hr.trans adj.symm.reachable⟩
+    exact d (by simp only [f,iff])
+  have base (x : ℤ) (l : 0 ≤ x) (r : x ≤ 2*(N:ℤ)) : f (x,0) = 1 := by
+    have hx : (x,0) ∈ U := mem_biUnion (show x ∈ J from ⟨l,r⟩) Reachable.rfl
+    exact if_pos hx
+  refine blocked clear f sealed base (B+1) (by omega) ?_
+  intro x out
+  apply if_neg
+  intro hx
+  have j : size x ≤ B := hB (mem_image_of_mem size hx)
+  unfold size at j
+  omega
+end Lattice
 
-theorem walk_extract (step : (ℤ × ℤ) → Fin 4 → (ℤ × ℤ))
-    (ok : (ℤ × ℤ) → Fin 4 → Prop) (slow : ∀ x d, x.1 ≤ (step x d).1 + 1)
-    (m : ℕ) (z : ℤ × ℤ) (negative : z.1 < 0)
-    (reach : Relation.ReflTransGen (fun x y => ∃ d, ok x d ∧ step x d = y) ((m : ℤ), 0) z) :
-    ∃ w : Fin m → Fin 4,
-      Function.Injective (fun i : Fin m => cursor step ((m : ℤ), 0) w i.val) ∧
-      ∀ i : Fin m, ok (cursor step ((m : ℤ), 0) w i.val) (w i) := by
-  classical
-  -- A walk of length k from x to the fixed target z.
-  let walk : ℕ → ℤ × ℤ → Prop := Nat.rec (motive := fun _ => ℤ × ℤ → Prop)
-    (fun x => x = z) (fun _ prev x => ∃ d, ok x d ∧ prev (step x d))
-  let lengths (x : ℤ × ℤ) : Set ℕ := {k | walk k x}
-  let dist (x : ℤ × ℤ) := sInf (lengths x)
-  have existsWalk (x : ℤ × ℤ)
-      (h : Relation.ReflTransGen (fun a b => ∃ d, ok a d ∧ step a d = b) x z) :
-      (lengths x).Nonempty := by
-    induction h using Relation.ReflTransGen.head_induction_on with
-    | refl => exact ⟨0, rfl⟩
-    | head edge _ ih =>
-      obtain ⟨d, hd, rfl⟩ := edge
-      obtain ⟨k, hk⟩ := ih
-      exact ⟨k + 1, d, hd, hk⟩
-  have move (x : ℤ × ℤ) (hx : (lengths x).Nonempty) (hpos : 0 ≤ x.1) :
-      ∃ d, ok x d ∧ (lengths (step x d)).Nonempty ∧ dist (step x d) < dist x := by
-    have shortest : walk (dist x) x := Nat.sInf_mem hx
-    cases h : dist x with
-    | zero =>
-      rw [h] at shortest
-      change x = z at shortest
-      subst x
-      omega
-    | succ k =>
-      rw [h] at shortest
-      change ∃ d, ok x d ∧ walk k (step x d) at shortest
-      obtain ⟨d, hd, hk⟩ := shortest
-      exact ⟨d, hd, ⟨k, hk⟩, Nat.lt_succ_of_le (Nat.sInf_le (s := lengths (step x d)) hk)⟩
-  choose! dir hdir using move
-  let path : ℕ → ℤ × ℤ := Nat.rec (motive := fun _ => ℤ × ℤ)
-    ((m : ℤ), 0) (fun _ x => step x (dir x))
-  have next (i : ℕ) : path (i + 1) = step (path i) (dir (path i)) := rfl
-  have inv (i : ℕ) (hi : i ≤ m) :
-      (lengths (path i)).Nonempty ∧ (m : ℤ) ≤ (path i).1 + i := by
-    induction i with
-    | zero => exact ⟨existsWalk _ reach, by simp [path]⟩
-    | succ i ih =>
-      obtain ⟨hr, hx⟩ := ih (by omega)
-      have good := hdir (path i) hr (by omega)
-      rw [next]
-      have := slow (path i) (dir (path i))
-      exact ⟨good.2.1, by omega⟩
-  have valid (i : ℕ) (hi : i < m) :
-      ok (path i) (dir (path i)) ∧ dist (path (i + 1)) < dist (path i) := by
-    obtain ⟨hr, hx⟩ := inv i hi.le
-    have good := hdir (path i) hr (by omega)
-    exact ⟨good.1, good.2.2⟩
-  have dec : StrictAntiOn (fun i => dist (path i)) (Set.Iic m) :=
-    strictAntiOn_Iic_of_succ_lt fun i hi => (valid i hi).2
-  let w (i : Fin m) := dir (path i.val)
-  have read (i : ℕ) (hi : i ≤ m) : cursor step ((m : ℤ), 0) w i = path i := by
-    induction i with
-    | zero => rfl
-    | succ i ih => rw [cursor, dif_pos (show i < m from hi), ih (by omega)]
-  refine ⟨w, ?_, ?_⟩
-  · intro i j hij
-    change cursor step ((m : ℤ), 0) w i.val = cursor step ((m : ℤ), 0) w j.val at hij
-    rw [read _ i.isLt.le, read _ j.isLt.le] at hij
-    exact Fin.ext (dec.injOn i.isLt.le j.isLt.le (congrArg dist hij))
-  · intro i
-    rw [read _ i.isLt.le]
-    exact (valid _ i.isLt).1
-
-theorem closed_bound {V : Type} {G : SimpleGraph V} (μ : Measure (Configuration G))
-    [IsProbabilityMeasure μ] (ind : oneIndependent G μ) (r : ℝ) (hr : 0 ≤ r)
-    (bound : ∀ e : G.edgeSet, 1 - r ≤ (μ {ω | ω e = true}).toReal)
-    {ι : Type} (S : Finset ι) (f : ι → G.edgeSet)
-    (sep : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ v : V, v ∈ (f i : Sym2 V) → v ∉ (f j : Sym2 V)) :
-    (μ {ω | ∀ i ∈ S, ω (f i) = false}).toReal ≤ r ^ S.card := by
-  have single (e : G.edgeSet) : (μ {ω | ω e = false}).toReal ≤ r := by
-    have meas : MeasurableSet {ω : Configuration G | ω e = true} :=
-      (show Measurable (fun ω : Configuration G => ω e) from measurable_pi_apply e)
-        (measurableSet_singleton true)
-    have compl : {ω : Configuration G | ω e = false} = {ω | ω e = true}ᶜ := by
-      ext ω
-      simp
-    rw [compl]
-    change μ.real _ ≤ r
-    rw [probReal_compl_eq_one_sub meas]
-    exact sub_le_comm.mp (bound e)
-  induction S using Finset.induction_on with
-  | empty => simp
-  | @insert i S hi ih =>
-    have tail := ih (fun j hj k hk => sep j (Finset.mem_insert_of_mem hj)
-      k (Finset.mem_insert_of_mem hk))
-    let A : Set G.edgeSet := {f i}
-    let B : Set G.edgeSet := f '' (↑S : Set ι)
-    have disj : ∀ e ∈ A, ∀ g ∈ B, ∀ v : V, v ∈ (e : Sym2 V) → v ∉ (g : Sym2 V) := by
-      rintro e he _ ⟨j, hj, rfl⟩
-      have eq : e = f i := he
-      subst e
-      exact sep i (Finset.mem_insert_self ..) j (Finset.mem_insert_of_mem hj)
-        (fun eq => hi (eq.symm ▸ hj))
-    -- Project onto one coordinate and the remaining finite tuple.
-    have indep : IndepFun (fun ω : Configuration G => ω (f i))
-        (fun ω : Configuration G => fun j : S => ω (f j)) μ :=
-      (ind A B disj).comp (measurable_pi_apply (⟨f i, rfl⟩ : A))
-        (measurable_pi_lambda _ fun j : S =>
-          measurable_pi_apply (⟨f j, j, j.property, rfl⟩ : B))
-    let E := {x : (↥S → Bool) | ∀ j, x j = false}
-    have mE : MeasurableSet E := by
-      unfold E
-      rw [Set.ofPred_forall]
-      exact MeasurableSet.iInter (fun j =>
-        (show Measurable (fun x : (↥S → Bool) => x j) from measurable_pi_apply j)
-          (measurableSet_singleton false))
-    have mul := indep.measure_inter_preimage_eq_mul {false} E (measurableSet_singleton false) mE
-    have pull : (fun ω : Configuration G => fun j : S => ω (f j)) ⁻¹' E =
-        {ω | ∀ j ∈ S, ω (f j) = false} := by
-      ext ω
-      exact ⟨fun h j hj => h ⟨j,hj⟩, fun h j => h j j.property⟩
-    rw [pull] at mul
-    have split : {ω : Configuration G | ∀ j ∈ insert i S, ω (f j) = false} =
-        ((fun ω : Configuration G => ω (f i)) ⁻¹' {false}) ∩ {ω | ∀ j ∈ S, ω (f j) = false} := by
-      ext ω
-      simp
-    rw [split, mul, ENNReal.toReal_mul, Finset.card_insert_of_notMem hi, pow_succ']
-    exact mul_le_mul (single _) tail ENNReal.toReal_nonneg hr
-
-private def pathEvent (m : ℕ) (w : Fin m → Fin 4) : Set (Configuration grid) :=
-  let v := fun i : Fin m => cursor move ((m:ℤ),0) w i.val
-  {ω | Function.Injective v ∧ ∀ i, shut ω (v i) (w i)}
-
-private def badAt (m : ℕ) : Set (Configuration grid) := ⋃ w, pathEvent m w
-
-private theorem path_estimate (μ : Measure (Configuration grid)) [IsProbabilityMeasure μ]
-    (ind : oneIndependent grid μ)
-    (bound : ∀ e : grid.edgeSet, 1 - (1/8 : ℝ)^9 ≤ (μ {ω | ω e = true}).toReal)
-    (m : ℕ) (w : Fin m → Fin 4) :
-    μ.real (pathEvent m w) ≤ (1/8 : ℝ)^m := by
-  let v := fun i : Fin m => cursor move ((m:ℤ),0) w i.val
-  by_cases inj : Function.Injective v
-  · obtain ⟨S,size,sep⟩ := pack_crossings v w inj
-    let f := fun i : Fin m => crossed (v i) (w i)
-    have sub : pathEvent m w ⊆ {ω | ∀ i ∈ S, ω (f i) = false} :=
-      fun _ h i _ => h.2 i
-    apply (measureReal_mono sub).trans
-    apply (closed_bound μ ind _ (by positivity : 0 ≤ (1/8 : ℝ)^9) bound S f sep).trans
-    rw [← pow_mul]
-    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) size
-  · have empty : pathEvent m w = ∅ :=
-      Set.eq_empty_of_forall_notMem (fun _ h => inj h.1)
-    rw [empty, measureReal_empty]
-    positivity
-
-private theorem summable_paths (μ : Measure (Configuration grid)) [IsProbabilityMeasure μ]
-    (ind : oneIndependent grid μ)
-    (bound : ∀ e : grid.edgeSet, 1 - (1/8 : ℝ)^9 ≤ (μ {ω | ω e = true}).toReal) :
-    (∑' m : ℕ, μ (badAt m)) ≠ ⊤ := by
-  have tail (m : ℕ) : μ (badAt m) ≤ ENNReal.ofReal ((1/2 : ℝ)^m) := by
-    apply (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) (by positivity)).mpr
-    change μ.real (⋃ w, pathEvent m w) ≤ _
-    calc
-      _ ≤ ∑ w, μ.real (pathEvent m w) := measureReal_iUnion_fintype_le _
-      _ ≤ ∑ _ : Fin m → Fin 4, (1/8 : ℝ)^m :=
-        Finset.sum_le_sum (fun w _ => path_estimate μ ind bound m w)
-      _ = (1/2 : ℝ)^m := by
-        rw [Finset.sum_const,Finset.card_univ,Fintype.card_fun,Fintype.card_fin,
-          Fintype.card_fin,nsmul_eq_mul,Nat.cast_pow,Nat.cast_ofNat,← mul_pow]
-        norm_num
-  apply ne_top_of_le_ne_top _ (ENNReal.tsum_le_tsum tail)
-  rw [← ENNReal.ofReal_tsum_of_nonneg (fun m => by positivity)
-    (summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2 : ℝ)) (by norm_num))]
-  exact ENNReal.ofReal_ne_top
-
-end SquareDual
-
-open SquareDual
-
+open Lattice
 theorem OMA.solution : OMA.R_arxiv_2106_08674_R1.H2 := by
-  refine ⟨1 - (1/8 : ℝ)^9,by norm_num,?_⟩
-  intro μ prob ind bound
-  have stop := ae_eventually_notMem (@summable_paths μ prob ind bound)
-  filter_upwards [stop] with ω h
-  obtain ⟨N,hn⟩ := Filter.eventually_atTop.1 h
-  by_contra none
-  have fin (v : Pt) : {w | (openGraph grid ω).Reachable v w}.Finite := by
-    by_contra inf
-    exact none ⟨v,inf⟩
-  obtain ⟨m,hm,z,hz,reach⟩ := long_route ω fin N
-  obtain ⟨w,inj,closed⟩ := walk_extract move (shut ω) slow_move m z hz reach
-  exact hn m hm (Set.mem_iUnion.mpr ⟨w,inj,closed⟩)
+  refine ⟨99/100,by norm_num,?_⟩
+  intro μ inst ind m
+  filter_upwards [eventually_clear μ ind m] with ω h
+  obtain ⟨N,hN⟩ := h
+  exact existence hN
